@@ -10,10 +10,12 @@ During **Activity 07**, replace the buggy `win_rate` method in `coin_toss/engine
         return round((self.wins / self.predictions) * 100, 2)
 ```
 
-Then run:
+Then verify locally, commit, and push to the PR branch:
 ```bash
-.venv/bin/pytest
+.venv/bin/ruff check .
+.venv/bin/pytest --junitxml=reports/junit.xml --cov=coin_toss --cov-report=term-missing --cov-fail-under=80
+
 git add coin_toss/engine.py
 git commit -m "fix(engine): guard against ZeroDivisionError when predictions is 0"
-git push
+git push -u origin demo/live-bugfix-pr
 ```

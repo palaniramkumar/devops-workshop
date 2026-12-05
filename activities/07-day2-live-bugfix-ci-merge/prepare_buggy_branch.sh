@@ -41,8 +41,13 @@ PY
 
 git add coin_toss/engine.py
 git commit -m "feat(stats): simplify win_rate calculation (planted ZeroDivisionError for live CI demo)"
+
+if git show-ref --verify --quiet refs/remotes/origin/demo/live-bugfix-pr; then
+  git branch --set-upstream-to=origin/demo/live-bugfix-pr demo/live-bugfix-pr >/dev/null
+fi
+
 git checkout main
 
 echo ""
 echo "Ready! Branch 'demo/live-bugfix-pr' created with a real ZeroDivisionError bug."
-echo "Next: push both branches with: git push -u origin main demo/live-bugfix-pr"
+echo "Next: push with: git push --force-with-lease origin demo/live-bugfix-pr"
