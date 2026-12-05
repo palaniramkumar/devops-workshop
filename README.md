@@ -105,6 +105,7 @@ python3 tools/verify_workshop.py --repo palaniramkumar/devops-workshop
 
 | Document | Audience | Purpose |
 | :--- | :--- | :--- |
+| [2-Day Printable Agenda (HTML)](workshop-docs/agenda.html) | Faculty & Students | Print/PDF-ready agenda (`https://palaniramkumar.github.io/devops-workshop/agenda.html`) |
 | [Workshop Student Portal (HTML)](workshop-docs/index.html) | Students & Novices | GitHub Pages homepage (`https://palaniramkumar.github.io/devops-workshop/`) |
 | [Instructor Checklist & Scorecard Guide](workshop-docs/instructor-checklist-and-scorecard-guide.md) | Instructor | Pre-class setup, student prerequisites message, & how to show all 3 scorecards |
 | [Hosting Guide (Pages/Codespaces/Render)](workshop-docs/hosting-guide.md) | Instructor | 5-minute zero-cost hosting setup & Render.com CD instructions |

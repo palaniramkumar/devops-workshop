@@ -13,9 +13,9 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 0:00 – 0:30 | **1.1** | 30 min | **The Software Story & Manual Testing Pitfalls** *(Modules 1, 3, 5)* | Introduce user story ("Fair Coin Toss Game"). Launch `DEMO_BUGS=1` Web UI. **Game 1: Rigged Coin Bug Bounty** — teams shout inputs to expose 3 planted bugs! |
 | 0:30 – 1:10 | **1.2** | 40 min | **Code Smells, Testability & Refactoring** *(Module 4, CO4)* | Open `coin_toss/legacy.py`. **Game 2A: Code Smell Bingo** (60s team sprint). Contrast `legacy.py` vs refactored `engine.py` (Cohesion, Dependency Injection). |
-| 1:10 – 2:00 | **1.3** | 50 min | **Unit Testing, Flaky Randomness, JUnit & TDD** *(Modules 4 & 5, CO4–CO5)* | Show why unmocked `random` causes a **flaky test**! Introduce `pytest` + **JUnit 5 ↔ pytest** translation + JUnit XML output (`--junitxml`). Live **TDD Red-Green-Refactor** (`test_tdd_demo.py`). |
+| 1:10 – 2:00 | **1.3** | 50 min | **Unit Testing (AAA), Flaky Randomness, JUnit & TDD** *(Modules 4 & 5, CO4–CO5)* | Arrange–Act–Assert (AAA); show why unmocked `random` causes a **flaky test**; **JUnit 5 ↔ pytest** translation + JUnit XML (`--junitxml`). Live **TDD Red-Green-Refactor** (`test_tdd_demo.py`). |
 | 2:00 – 2:15 | — | 15 min | **Break** | Informal Q&A / stretch break |
-| 2:15 – 3:00 | **1.4** | 45 min | **Mocking External APIs & Test Coverage** *(Modules 4 & 5, CO4–CO5)* | Demo `FairnessAuditClient` + `unittest.mock` (`Mock`, `patch`, `TimeoutError` simulation). Run `pytest-cov` → **Game 2B: Coverage Hunter** (students turn red `htmlcov` lines green!). |
+| 2:15 – 3:00 | **1.4** | 45 min | **Stubs vs. Mocks & Test Coverage** *(Modules 4 & 5, CO4–CO5)* | Demo `FairnessAuditClient` + `unittest.mock` (Stubs vs. Mocks, `TimeoutError` simulation). Run `pytest-cov` → **Game 2B: Coverage Hunter** (turn red `htmlcov` lines green!). |
 | 3:00 – 3:30 | **1.5** | 30 min | **Integration/E2E Tests & Team Lab Kickoff** *(Modules 4 & 5)* | Run `test_api_e2e.py` against live HTTP server (Testing Pyramid). 5-question rapid quiz. Form teams (2–4) & assign **Overnight Team Lab Workbook** (`team-lab-assignment.md`). |
 
 ---
@@ -24,11 +24,11 @@
 
 | Time | Block | Duration | Topic & Syllabus Link | Activity / Demo / Game |
 | :--- | :--- | :--- | :--- | :--- |
-| 0:00 – 0:40 | **2.1** | 40 min | **What is DevOps? SCM & Issue Tracking** *(Module 5, CO5)* | **"It works on my machine!"** skit → **Game 3: The Human CI/CD Pipeline** (6–7 volunteers act out Dev, Git, Linter, JUnit, Coverage Gate, Jenkins). Demo GitHub Issues & `main` → feature branch → PR flow. |
+| 0:00 – 0:40 | **2.1** | 40 min | **DevOps Culture, Architecture & SCM** *(Module 5, CO5)* | **"It works on my machine!"** skit → **Game 3: The Human CI/CD Pipeline** (6 volunteers); CI vs. Continuous Delivery vs. Deployment; Trunk-based vs. GitFlow; GitHub Issues & PRs. |
 | 0:40 – 1:25 | **2.2** | 45 min | **Continuous Integration with GitHub Actions** *(Module 5, CO5)* | Walk through `.github/workflows/ci.yml`. Intentionally break a test and drop coverage `< 80%` on a live PR → watch CI turn **Red** and protect `main`, then push fix → **Green**! |
 | 1:25 – 1:40 | — | 15 min | **Break** | Teams finalize/push overnight lab PRs if needed |
-| 1:40 – 2:30 | **2.3** | 50 min | **Jenkins Build Server, Plugins & Filesystem** *(Module 5, CO5)* | Run local Jenkins + `Jenkinsfile`. Tour installed plugins (`Git`, `Pipeline`, `JUnit`, `HTML Publisher`) and inspect `$JENKINS_HOME` (`jobs/`, `builds/`, `workspace/`, `junitResult.xml`) live on projector. |
-| 2:30 – 3:15 | **2.4** | 45 min | **Game 4: Break vs Save the Build (Team PR Showcase & CD)** *(Module 5, CO5)* | Live review of student teams' overnight lab Pull Requests! Peer review checklist, **Workshop Leaderboard** points, merge green PRs to `main`, download CD release zip, final 5-question exam quiz & wrap-up. |
+| 1:40 – 2:30 | **2.3** | 50 min | **Jenkins Controller/Agent, Plugins & Filesystem** *(Module 5, CO5)* | Controller/Agent overview; compare `toss-the-coin` (Green) vs. `toss-the-coin-bugfix-demo` (Red); plugins (`Git`, `Pipeline`, `JUnit`); inspect `$JENKINS_HOME` (`jobs/`, `builds/`, `workspace/`, `junitResult.xml`). |
+| 2:30 – 3:15 | **2.4** | 45 min | **Game 4: Team PR Showcase, Self-Study & CD Wrap-up** *(Module 5, CO5)* | Run `tools/verify_workshop.py` (PR CI + AST clone alerts), award **Scoreboard** badges, merge green PRs, CD deploy check, **Self-Study exam pointers** (*DevOps & ITIL, Release Management, IoT & DevOps*), and Final Quiz. |
 
 ---
 

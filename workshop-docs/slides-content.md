@@ -62,7 +62,7 @@
 
 ## Slide 5: Activity 03 — Unit Testing & Flaky Randomness *(Modules 4 & 5)*
 - **What We Are Doing Now:** Run `python3 activities/03-day1-unit-tests-tdd/demo_flaky_test.py`, then inspect `tests/test_engine.py`.
-- **Flaky Test vs Dependency Injection:** Unmocked `random.choice` passes/fails randomly; injecting `CoinTosser(selector=lambda _: "HEADS")` makes tests 100% deterministic.
+- **Flaky Test vs Dependency Injection & AAA:** Unmocked `random.choice` passes/fails randomly; using **Arrange–Act–Assert (AAA)** with `CoinTosser(selector=lambda _: "HEADS")` makes tests 100% deterministic.
 - **Question to Students:** *"If a CI pipeline fails randomly 1 out of 5 runs due to an unmocked random test, what will developers eventually do?"*
   - **Answer:** They ignore red builds ("just the flaky test again!") and real bugs slip into production.
 > **Presenter Notes (1:10–1:30):** Students watch `demo_flaky_test.py` print alternating PASS/FAIL runs—this visual makes Dependency Injection click immediately.
@@ -88,7 +88,7 @@
 
 ## Slide 8: Activity 04 — Mocking External APIs & Testing Pyramid *(Modules 4 & 5)*
 - **What We Are Doing Now:** Run `.venv/bin/pytest tests/test_mocking.py` and trace `Mock` + `side_effect = TimeoutError(...)`.
-- **Testing Pyramid:** Many fast Unit tests (`test_engine.py`) → Mock/Integration tests (`test_mocking.py`) → Few E2E HTTP tests (`test_api_e2e.py`).
+- **Testing Pyramid & Stubs vs. Mocks:** Stubs return canned values (`lambda _: "HEADS"`); Mocks also verify call interactions (`assert_called_once_with(...)`). Many fast Unit tests (`test_engine.py`) → Mock/Integration tests (`test_mocking.py`) → Few E2E HTTP tests (`test_api_e2e.py`).
 - **Question to Students:** *"How can you reliably test how your app handles a 30-second external payment API timeout without a Mock?"*
   - **Answer:** You can't! `Mock(side_effect=TimeoutError)` tests production outages in 1ms.
 > **Presenter Notes (2:15–2:35):** Welcome students back from break; use the crash-test dummy analogy for Mocks.
@@ -144,7 +144,8 @@
 
 ---
 
-## Slide 14: Source Code Management & Issue Tracking *(Module 5)*
+## Slide 15: Source Code Management & Issue Tracking *(Module 5)*
+- **Branching & Traceability:** Trunk-Based vs. GitFlow branching; full traceability (`Issue → Commit → Build → Test`).
 - **Links:** Issues (`https://github.com/palaniramkumar/devops-workshop/issues`), PRs (`.../pulls`), Git Docs (`https://git-scm.com/docs`).
 - **Question to Students:** *"What happens if 5 teammates all push directly to `main` without branches or PRs?"*
   - **Answer:** One broken commit breaks everyone's build and puts unverified code on `main`.
@@ -160,17 +161,18 @@
 
 ---
 
-## Slide 16: Activity 08 — Jenkins Server, Plugins & `$JENKINS_HOME` *(Module 5)*
-- **What We Are Doing Now:** Open http://127.0.0.1:8080 (`admin` / `admin`), compare `toss-the-coin` (Green) vs `toss-the-coin-bugfix-demo` (Red with 3 JUnit failures!), inspect installed plugins (71 total), and run `./activities/08-day2-jenkins-filesystem/inspect_jenkins_home.sh`.
+## Slide 17: Activity 08 — Jenkins Server, Controller/Agent & `$JENKINS_HOME` *(Module 5)*
+- **What We Are Doing Now:** Explain **Controller / Agent** architecture, open http://127.0.0.1:8080 (`admin` / `admin`), compare `toss-the-coin` (Green) vs `toss-the-coin-bugfix-demo` (Red with 3 JUnit failures!), inspect installed plugins (71 total), and run `./activities/08-day2-jenkins-filesystem/inspect_jenkins_home.sh`.
 - **Question to Students:** *"In `$JENKINS_HOME`, what is the difference between `workspace/` and `jobs/<name>/builds/`?"*
   - **Answer:** `workspace/` holds active checked-out code; `builds/` stores historical logs, `junitResult.xml`, and archived artifacts.
 > **Presenter Notes (1:40–2:30):** Point out `junitResult.xml` inside `builds/1/`—students connect textbook diagrams to live files on disk.
 
 ---
 
-## Slide 18: Continuous Integration (CI) vs Continuous Delivery (CD) *(Module 5)*
+## Slide 18: CI vs. Continuous Delivery vs. Continuous Deployment *(Module 5)*
 - **CI:** Every commit/PR runs lint + JUnit + 80% coverage gate.
-- **CD:** Passing `main` packages `toss-the-coin-release.zip` and auto-deploys live to https://toss-the-coin-workshop.onrender.com/ (`render.yaml` + `/health`).
+- **Continuous Delivery:** Passing `main` packages `toss-the-coin-release.zip` ready for release.
+- **Continuous Deployment:** Passing `main` auto-deploys live to https://toss-the-coin-workshop.onrender.com/ (`render.yaml` + `/health`).
 - **Question to Students:** *"Why package the release zip only on `main` and not on unmerged Pull Requests?"*
   - **Answer:** Only reviewed, green code on `main` should become a release artifact.
 > **Presenter Notes (2:30–2:40):** Show the downloadable zip in GitHub Actions or Jenkins Build `#1` archive.
@@ -189,8 +191,9 @@
 
 ---
 
-## Slide 21: Wrap-Up & Syllabus References (`26MCPC504`)
-- **Live App:** https://toss-the-coin-workshop.onrender.com/
+## Slide 21: Wrap-Up, Self-Study Pointers & Syllabus References (`26MCPC504`)
+- **Self-Study Exam Pointers:** *DevOps & ITIL* (bridging change governance), *Release Management* (versioned artifacts), *IoT & DevOps* (automated OTA firmware testing/delivery).
+- **Live App:** https://toss-the-coin-workshop.onrender.com/ | **Agenda:** https://palaniramkumar.github.io/devops-workshop/agenda.html
 - **Student Portal:** https://palaniramkumar.github.io/devops-workshop/
 - **Repo:** https://github.com/palaniramkumar/devops-workshop
 - **Cheat Sheet:** [student-cheatsheet.md](student-cheatsheet.md)

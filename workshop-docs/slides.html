@@ -448,10 +448,11 @@ assert tosser.toss() == "HEADS"
           <p>A test that randomly passes/fails is called a <strong>Flaky Test</strong>—it destroys trust in CI.</p>
         </div>
         <div class="box">
-          <h2>The Fix: Dependency Injection</h2>
-          <pre>tosser = CoinTosser(selector=lambda _: "HEADS")
-assert tosser.toss() == "HEADS"
-# Passes 100.00% of the time in 1ms!</pre>
+          <h2>The Fix: Dependency Injection &amp; AAA</h2>
+          <pre># Arrange -> Act -> Assert (AAA)
+tosser = CoinTosser(selector=lambda _: "HEADS")
+result = tosser.toss()
+assert result == "HEADS"  # 100% deterministic!</pre>
           <p>In production, <code>CoinTosser()</code> defaults to <code>random.choice</code>.</p>
         </div>
       </div>
@@ -542,11 +543,11 @@ failing_client.record_toss.side_effect = TimeoutError()
 # App fails open without crashing gameplay!</pre>
         </div>
         <div class="box">
-          <h2>The Testing Pyramid</h2>
+          <h2>The Testing Pyramid &amp; Stubs vs. Mocks</h2>
           <ul>
-            <li><strong>Top (Few):</strong> E2E HTTP Tests (<code>test_api_e2e.py</code>)</li>
-            <li><strong>Middle:</strong> Mock / Integration Tests (<code>test_mocking.py</code>)</li>
-            <li><strong>Base (Many):</strong> Fast Unit Tests (<code>test_engine.py</code>)</li>
+            <li><strong>Stub:</strong> Returns canned data (<code>lambda _: "HEADS"</code>).</li>
+            <li><strong>Mock:</strong> Also verifies <em>how</em> it was called (<code>assert_called_once_with(...)</code>).</li>
+            <li><strong>Pyramid:</strong> Many Unit Tests → Mock/Integration → Few E2E HTTP Tests.</li>
           </ul>
         </div>
       </div>
@@ -638,7 +639,7 @@ failing_client.record_toss.side_effect = TimeoutError()
         </tbody>
       </table>
       <div class="links-bar">
-        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/fork" target="_blank">1. Fork Repo on GitHub</a>
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop" target="_blank">1. Open Repo &amp; Click Fork</a>
         <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/issues/new/choose" target="_blank">2. Claim Team Issue</a>
       </div>
       <div class="question-box">
@@ -749,10 +750,10 @@ git push -u origin team-a/my-feature
 # Open PR with: Closes #12</pre>
         </div>
         <div class="box">
-          <h2>Why Issue Tracking + PRs Matter</h2>
+          <h2>Why Issue Tracking + Branching Matter</h2>
           <ul>
-            <li>Every change traces back to a ticket (<code>#12</code>).</li>
-            <li><code>main</code> stays <strong>always deployable</strong>.</li>
+            <li><strong>Trunk-Based vs. GitFlow:</strong> Short-lived PRs into <code>main</code> vs. long-lived release branches.</li>
+            <li>Every change traces back: <code>Issue → Commit → Build → Test</code>.</li>
             <li>Pull Requests combine <strong>Human Review + CI Checks</strong>.</li>
           </ul>
         </div>
@@ -800,8 +801,9 @@ git push -u origin team-a/my-feature
       <h1>Jenkins Build Server, Plugins &amp; <code>$JENKINS_HOME</code></h1>
       <div class="grid-2">
         <div class="box">
-          <h2>Key Plugins Installed (71 Total)</h2>
+          <h2>Controller / Agent &amp; 71 Plugins</h2>
           <ul>
+            <li><strong>Controller</strong> schedules builds &amp; UI; <strong>Agents</strong> execute stages.</li>
             <li><code>git</code> (<code>5.11.0</code>) — Clones GitHub repo</li>
             <li><code>workflow-aggregator</code> (<code>608...</code>) — Reads <code>Jenkinsfile</code></li>
             <li><code>junit</code> (<code>1458...</code>) — Graphs <code>reports/junit.xml</code></li>
@@ -840,7 +842,7 @@ git push -u origin team-a/my-feature
     <!-- SLIDE 17 -->
     <section class="slide" data-day="2" data-title="Continuous Integration vs Continuous Delivery" data-notes="2:30–2:40 | Show the packaged zip inside GitHub Actions artifacts or Jenkins build #1 archive (dist/toss-the-coin-1.zip).">
       <div class="slide-meta"><span>Block 2.3 / 2.4</span><span>Module 5: CI vs CD</span></div>
-      <h1>Continuous Integration (CI) vs Continuous Delivery (CD)</h1>
+      <h1>CI vs. Continuous Delivery vs. Continuous Deployment</h1>
       <div class="grid-2">
         <div class="box">
           <h2>Continuous Integration (CI)</h2>
@@ -852,11 +854,10 @@ git push -u origin team-a/my-feature
           </ul>
         </div>
         <div class="box">
-          <h2>Continuous Delivery (CD)</h2>
+          <h2>Continuous Delivery vs. Deployment</h2>
           <ul>
-            <li>Triggered only when <code>main</code> passes all CI gates</li>
-            <li>Packages <code>toss-the-coin-release.zip</code> automatically</li>
-            <li>Live auto-deploy via <code>render.yaml</code>: <a href="https://toss-the-coin-workshop.onrender.com/" target="_blank">toss-the-coin-workshop.onrender.com</a></li>
+            <li><strong>Continuous Delivery:</strong> Packages <code>toss-the-coin-release.zip</code> ready for manual approval.</li>
+            <li><strong>Continuous Deployment:</strong> Auto-deploys green <code>main</code> live to <a href="https://toss-the-coin-workshop.onrender.com/" target="_blank">Render.com</a> via <code>render.yaml</code>!</li>
             <li>Goal: <strong>Software is always ship-ready</strong></li>
           </ul>
         </div>
@@ -948,8 +949,9 @@ git push -u origin team-a/my-feature
           </ul>
         </div>
         <div class="box">
-          <h2>Syllabus References (<code>26MCPC504</code>)</h2>
+          <h2>Syllabus &amp; Self-Study Pointers (<code>26MCPC504</code>)</h2>
           <ul>
+            <li><strong>Self-Study Exam Topics:</strong> <em>DevOps &amp; ITIL</em> (bridging change control), <em>Release Management</em> (versioned artifacts), &amp; <em>IoT &amp; DevOps</em> (OTA firmware CI/CD).</li>
             <li><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering" target="_blank">SWEBOK (IEEE Computer Society)</a></li>
             <li><a href="https://roadmap.sh/devops" target="_blank">DevOps Roadmap (roadmap.sh/devops)</a></li>
             <li><a href="https://git-scm.com/docs" target="_blank">Official Git Documentation</a></li>

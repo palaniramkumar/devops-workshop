@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Day Workshop Agenda — Modern Software Engineering (26MCPC504)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    body {
+      margin: 0;
+      padding: 28px 16px 48px;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 38px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.amber { background: var(--amber-soft); color: var(--amber); }
+    h1 { margin: 4px 0 8px; font-size: 1.75rem; }
+    h2 {
+      margin: 26px 0 10px;
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 4px;
+    }
+    p { margin: 6px 0 10px; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--ink);
+      font-weight: 700;
+    }
+    tr.break-row td {
+      background: #f8fafc;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 12px 0;
+    }
+    @media (max-width: 760px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .page { padding: 20px; }
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1rem; color: var(--ink); }
+    ul { margin: 6px 0; padding-left: 20px; font-size: 0.92rem; }
+    li { margin-bottom: 4px; }
+    a { color: var(--accent); }
+    code {
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .page { border: none; box-shadow: none; padding: 0; max-width: 100%; }
+      .toolbar { display: none; }
+      a { color: var(--ink); text-decoration: none; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="toolbar">
+      <div class="nav-links">
+        <a class="btn" href="index.html">← Student Portal</a>
+        <a class="btn" href="slides.html">Interactive Slides</a>
+        <a class="btn" href="https://toss-the-coin-workshop.onrender.com/" target="_blank">Live Demo App</a>
+        <a class="btn" href="https://github.com/palaniramkumar/devops-workshop" target="_blank">GitHub Repo</a>
+      </div>
+      <button class="btn primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <div class="header-meta">
+      <span class="tag">Course: 26MCPC504 — Modern Software Engineering</span>
+      <span class="tag green">Format: 2 Half-Days (~3.5 – 4 hrs / day)</span>
+      <span class="tag amber">Level: Beginner-Friendly (Zero DevOps Prerequisite)</span>
+    </div>
+
+    <h1>2-Day Interactive Workshop Agenda: Testing, Refactoring &amp; DevOps CI/CD</h1>
+    <p>
+      Hands-on workshop built around a live <strong>Toss the Coin</strong> microservices application
+      (<code>coin_toss.web</code> + <code>coin_toss.audit_service</code>), classroom games,
+      GitHub Actions CI/CD, and a local Jenkins build server. Designed specifically for students
+      with <strong>no prior DevOps experience</strong> while covering Modules 4 &amp; 5 (and bridges to Modules 1–3) of <code>26MCPC504</code>.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Live Workshop Resources</h3>
+        <ul>
+          <li><strong>Student Portal:</strong> <a href="https://palaniramkumar.github.io/devops-workshop/" target="_blank">palaniramkumar.github.io/devops-workshop</a></li>
+          <li><strong>GitHub Repository:</strong> <a href="https://github.com/palaniramkumar/devops-workshop" target="_blank">github.com/palaniramkumar/devops-workshop</a></li>
+          <li><strong>Live Deployed App:</strong> <a href="https://toss-the-coin-workshop.onrender.com/" target="_blank">toss-the-coin-workshop.onrender.com</a></li>
+          <li><strong>Interactive Slide Deck:</strong> <a href="slides.html">21-Slide Projector Deck</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Student Prerequisites (5 Mins Before Day 1)</h3>
+        <ul>
+          <li><strong>Free GitHub Account:</strong> Sign up at <a href="https://github.com/signup" target="_blank">github.com/signup</a>.</li>
+          <li><strong>Zero Local Install Required:</strong> Students use <strong>GitHub Codespaces</strong> (pre-configured Python 3.12 + <code>pytest</code> + <code>ruff</code> in browser) or local Python 3.10+ &amp; Git.</li>
+          <li><strong>Smartphone (Optional):</strong> For live Coin Toss play &amp; Kahoot/Quizizz rapid quizzes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Day 1: Clean Code, Automated Testing, Mocking &amp; Distributed Design (~3.5 – 4 Hours)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">Time</th>
+          <th style="width:24%;">Topic &amp; Syllabus Link</th>
+          <th style="width:32%;">Key Concepts Covered</th>
+          <th style="width:30%;">Live Demo &amp; Interactive Game</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0:00 – 0:30</strong></td>
+          <td><strong>Agile MVP &amp; Manual Testing Pitfalls</strong><br/><span class="tag">Modules 1, 3 &amp; 5</span></td>
+          <td>User Stories → MVP, A/B Testing tie-in, "Works on my machine" gap, Manual vs. Automated Testing</td>
+          <td><strong>Game 1: Rigged Coin Bug Bounty</strong> — launch <code>DEMO_BUGS=1</code> Web UI; teams compete to find 3 planted bugs manually before <code>pytest</code> catches them in &lt;0.5s.</td>
+        </tr>
+        <tr>
+          <td><strong>0:30 – 1:10</strong></td>
+          <td><strong>Code Smells, Testability &amp; Refactoring</strong><br/><span class="tag">Module 4 (CO2, CO4)</span></td>
+          <td>Code smells (global state, tight coupling, magic numbers, mixed UI/logic), Cohesion, Dependency Injection</td>
+          <td><strong>Game 2A: Code Smell Bingo</strong> on <code>legacy.py</code> (60s sprint), run <code>demo_legacy_smells.py</code>, and compare with refactored <code>engine.py</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>1:10 – 2:00</strong></td>
+          <td><strong>Unit Testing, JUnit 5 &amp; TDD</strong><br/><span class="tag">Modules 4 &amp; 5 (CO4, CO5)</span></td>
+          <td>Arrange–Act–Assert (AAA), Flaky tests vs. deterministic DI, <strong>Python <code>pytest</code> ↔ Java <code>JUnit 5</code></strong> mapping, JUnit XML format, TDD (Red → Green → Refactor)</td>
+          <td>Run <code>demo_flaky_test.py</code>, generate <code>reports/junit.xml</code> live, and code <code>streak_bonus()</code> live using TDD (<code>test_tdd_demo.py</code>).</td>
+        </tr>
+        <tr class="break-row">
+          <td><strong>2:00 – 2:15</strong></td>
+          <td colspan="3"><strong>Short Break (15 mins)</strong> — Informal Q&amp;A</td>
+        </tr>
+        <tr>
+          <td><strong>2:15 – 3:00</strong></td>
+          <td><strong>Mocking &amp; Test Coverage</strong><br/><span class="tag">Modules 4 &amp; 5 (CO4, CO5)</span></td>
+          <td>Testing Pyramid, <strong>Stubs vs. Mocks</strong> (<code>unittest.mock</code> ↔ <code>Mockito</code>), simulating <code>TimeoutError</code>, Line vs. Branch coverage (<code>coverage.py</code> ↔ <code>JaCoCo</code>), why 100% coverage ≠ 0 bugs</td>
+          <td>Run <code>test_mocking.py</code> offline; <strong>Game 2B: Coverage Hunter</strong> — inspect red lines in <code>htmlcov/index.html</code> and bid inputs to hit ≥80%.</td>
+        </tr>
+        <tr>
+          <td><strong>3:00 – 3:45</strong></td>
+          <td><strong>E2E, Distributed Microservices &amp; Lab Kickoff</strong><br/><span class="tag">Modules 3, 4 &amp; 5 (CO3)</span></td>
+          <td>End-to-End HTTP testing, Microservices &amp; Event/Pub-Sub pattern (<code>Service A :8000 → Service B :8001</code>), Fail-Open resilience, Overnight Team Lab briefing</td>
+          <td>Run <code>run_distributed_demo.sh</code>, kill Service B live to show Fail-Open survival, run <code>test_distributed_e2e.py</code>, Day 1 Quiz, and assign <strong>Overnight Team Lab</strong> (5 conflict-free tracks).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Day 2: DevOps, Git Collaboration, GitHub Actions CI/CD &amp; Jenkins (~3.5 – 4 Hours)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:14%;">Time</th>
+          <th style="width:24%;">Topic &amp; Syllabus Link</th>
+          <th style="width:32%;">Key Concepts Covered</th>
+          <th style="width:30%;">Live Demo &amp; Interactive Game</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0:00 – 0:45</strong></td>
+          <td><strong>DevOps Culture, Architecture &amp; SCM</strong><br/><span class="tag">Module 5 (CO5)</span></td>
+          <td>DevOps lifecycle, CI vs. Continuous Delivery vs. Deployment, DevOps vs. Software Architecture, Git branching (Trunk-based vs. GitFlow), Fork → PR workflow, Issue Tracking</td>
+          <td><strong>Game 3: The Human CI/CD Pipeline</strong> (6 volunteers act out Dev, Git, Linter, JUnit, Coverage Gate, Jenkins PROD with sticky-note code cards).</td>
+        </tr>
+        <tr>
+          <td><strong>0:45 – 1:30</strong></td>
+          <td><strong>Live Bug → CI Fail → Fix → Push → Merge</strong><br/><span class="tag">Module 5 (CO5)</span></td>
+          <td>GitHub Actions quality gates (<code>ruff</code>, <code>pytest</code>, JUnit Step Summary, ≥80% coverage), fast feedback on Pull Requests, CD release packaging</td>
+          <td>Open PR <code>demo/live-bugfix-pr</code> (Red ❌ <code>ZeroDivisionError</code>), reproduce locally, <strong>fix live on the fly</strong>, push, watch CI turn Green ✅, and merge to <code>main</code> (auto-deploying Render CD).</td>
+        </tr>
+        <tr class="break-row">
+          <td><strong>1:30 – 1:45</strong></td>
+          <td colspan="3"><strong>Short Break (15 mins)</strong> — Teams finalize overnight Pull Requests</td>
+        </tr>
+        <tr>
+          <td><strong>1:45 – 2:40</strong></td>
+          <td><strong>Building Code: Jenkins Server, Plugins &amp; Filesystem</strong><br/><span class="tag">Module 5 (CO5)</span></td>
+          <td>Jenkins Controller/Agent concepts, Declarative <code>Jenkinsfile</code>, Plugins (<code>Git</code>, <code>Pipeline</code>, <code>JUnit</code>, <code>HTML Publisher</code>), <strong><code>$JENKINS_HOME</code> Filesystem Layout</strong> (<code>config.xml</code>, <code>plugins/</code>, <code>jobs/</code>, <code>builds/</code>, <code>junitResult.xml</code>, <code>workspace/</code>)</td>
+          <td>Compare Green <code>toss-the-coin</code> vs. Red <code>toss-the-coin-bugfix-demo</code> on local Jenkins (<code>:8080</code>), and run <code>inspect_jenkins_home.sh</code> live to tour <code>~/.jenkins</code> on disk.</td>
+        </tr>
+        <tr>
+          <td><strong>2:40 – 3:45</strong></td>
+          <td><strong>Team Lab PR Showcase, Anti-Copy Check &amp; Exam Wrap-Up</strong><br/><span class="tag">Module 5 (CO5)</span></td>
+          <td>Peer Code Review, Static Analysis / AST clone detection, Traceability (<code>Issue → Commit → Build → Test</code>), Self-Study exam pointers (<strong>DevOps &amp; ITIL</strong>, <strong>Release Management</strong>, <strong>IoT &amp; DevOps</strong>)</td>
+          <td><strong>Game 4: Team PR Showcase</strong> — run <code>tools/verify_workshop.py</code> (PR status + AST clone alerts), award <strong>Scoreboard</strong> badges, merge green PRs, optional <strong>Sabotage &amp; Rescue</strong>, and Final Kahoot Quiz.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Overnight Team Lab Assignment &amp; Course Outcomes Alignment</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Overnight Team Lab (Teams of 2–4)</h3>
+        <ul>
+          <li>Each team forks the repo, claims a GitHub Issue, and builds <strong>1 conflict-free feature</strong> under <code>coin_toss/challenges/</code> (<code>series.py</code>, <code>weighted.py</code>, <code>scoring.py</code>, <code>analyzer.py</code>, or <code>ranking.py</code>).</li>
+          <li>Requires unit tests, deterministic mocking, ≥85% branch coverage, and ≥2 commits (Red → Green proof) verified automatically by GitHub Actions &amp; <code>tools/verify_workshop.py</code>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><code>26MCPC504</code> Course Outcomes &amp; Self-Study</h3>
+        <ul>
+          <li><strong>CO1–CO3:</strong> Agile MVP, A/B weighted coin, Coupling/Cohesion refactoring, 2-service Microservices architecture.</li>
+          <li><strong>CO4:</strong> Code smells, TDD, Unit/Mocking/E2E tests, Branch coverage.</li>
+          <li><strong>CO5:</strong> Git Fork/PRs, Issue tracking, GitHub Actions CI/CD, Jenkins plugins &amp; <code>$JENKINS_HOME</code>.</li>
+          <li><strong>Self-Study Exam Prep:</strong> Guided summary of <em>DevOps &amp; ITIL</em>, <em>Release Management</em>, and <em>IoT &amp; DevOps</em> included in final slides.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
