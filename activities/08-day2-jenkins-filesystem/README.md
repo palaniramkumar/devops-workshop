@@ -5,8 +5,11 @@
 
 ---
 
-## Prerequisites
-Follow [jenkins-local-setup.md](../../workshop-docs/jenkins-local-setup.md) before Day 2 morning so Jenkins is running at [http://localhost:8080](http://localhost:8080) with Build `#1` complete.
+## Prerequisites (Start Jenkins on Your Mac)
+```bash
+brew services start jenkins-lts
+```
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080) (see [jenkins-local-setup.md](../../workshop-docs/jenkins-local-setup.md) for stop/restart/logs commands).
 
 ## Step-by-Step Instructions
 1. Open `Jenkinsfile` at repo root and compare each stage with `.github/workflows/ci.yml`:

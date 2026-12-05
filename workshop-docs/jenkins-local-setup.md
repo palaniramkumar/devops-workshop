@@ -1,63 +1,58 @@
-# Instructor Guide: Local Jenkins Setup & Filesystem Walkthrough (macOS)
+# Instructor Guide: Local Jenkins Setup, Mac Start/Stop & Filesystem Walkthrough
 
-This guide helps you launch a local **Jenkins** server on your Mac before Day 2 Session 2.3 so you can run the `Jenkinsfile` live and show students the real **`$JENKINS_HOME` filesystem layout** from Module 5 of `26MCPC504`.
-
----
-
-## 1. Java Compatibility Note (Important on This Mac!)
-Your machine currently has **OpenJDK 25.0.1** installed at `/usr/bin/java`.
-Jenkins LTS officially supports **Java 17 and Java 21**. You have two clean options:
-
-### Option A (Fastest — Run `jenkins.war` directly with Java 25 flag)
-Download the latest Jenkins LTS `.war` file from [https://www.jenkins.io/download/](https://www.jenkins.io/download/) (e.g. `~/Downloads/jenkins.war`) and start it with `--enable-future-java`:
-```bash
-java -jar ~/Downloads/jenkins.war --enable-future-java --httpPort=8080
-```
-
-### Option B (Recommended for maximum plugin stability — Homebrew Java 21 + `jenkins-lts`)
-```bash
-brew install openjdk@21 jenkins-lts
-export JAVA_HOME=$(/usr/libexec/java_home -v 21)
-jenkins-lts --httpPort=8080
-```
+This guide covers starting/stopping your local **Jenkins LTS** server on macOS (`http://127.0.0.1:8080`) and touring the **`$JENKINS_HOME` filesystem layout** live during Day 2 Session 2.3 (`26MCPC504` Module 5).
 
 ---
 
-## 2. First-Time Jenkins Setup (Do Before Day 2 Morning)
-1. Open [http://localhost:8080](http://localhost:8080).
-2. Copy the initial admin password shown in the terminal (or `~/.jenkins/secrets/initialAdminPassword`).
-3. Click **Install suggested plugins** (automatically installs **Git**, **Pipeline**, **JUnit**, and **Workspace Cleanup**!).
-4. Optionally install **HTML Publisher** via **Manage Jenkins → Plugins → Available plugins** if you want embedded HTML coverage tabs.
-5. Create your workshop job:
-   - Click **New Item** → Name: `toss-the-coin` → Type: **Pipeline** → **OK**.
-   - Under **Pipeline → Definition**, select **Pipeline script from SCM** → **Git**.
-   - Set **Repository URL** to `https://github.com/palaniramkumar/devops-workshop.git` (or local path `file:///Users/ramkumar/Documents/workshop` for an offline demo!) and Branch `*/main`.
-   - Set **Script Path** to `Jenkinsfile` → **Save**.
-6. Click **Build Now** once before class so Build `#1` exists and the **Test Result Trend** chart populates!
+## 1. Quick Start / Stop / Status on Your Mac (`brew services`)
+
+Jenkins LTS is installed via Homebrew alongside `openjdk@21` (`$JENKINS_HOME` = `~/.jenkins`).
+
+| Action | Command | Notes |
+| :--- | :--- | :--- |
+| **Start Jenkins (background)** | `brew services start jenkins-lts` | Runs on `http://127.0.0.1:8080` and survives reboots |
+| **Stop Jenkins** | `brew services stop jenkins-lts` | Recommended after the workshop to free RAM & port `8080` |
+| **Restart Jenkins** | `brew services restart jenkins-lts` | Use after installing or updating plugins |
+| **Check Status** | `brew services list \| grep jenkins` | Should show `started` |
+| **Check Port `8080`** | `lsof -i :8080` | Confirms Jenkins is listening (or finds conflicting process) |
+| **View Logs** | `tail -f /opt/homebrew/var/log/jenkins-lts/jenkins-lts.log` | Helpful if startup fails or hangs |
+
+### Alternative: Run in Foreground (No Background Service)
+If you prefer running Jenkins only in an open terminal window (`Ctrl+C` to stop):
+```bash
+/opt/homebrew/opt/openjdk@21/bin/java \
+  -Dmail.smtp.starttls.enable=true \
+  -jar /opt/homebrew/opt/jenkins-lts/libexec/jenkins.war \
+  --httpListenAddress=127.0.0.1 --httpPort=8080
+```
+
+---
+
+## 2. Pipeline Job Configuration (`toss-the-coin`)
+1. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) and sign in.
+2. Job name: `toss-the-coin` (Type: **Pipeline**).
+3. Under **Pipeline → Definition**, **Pipeline script from SCM** → **Git**:
+   - **Repository URL:** `https://github.com/palaniramkumar/devops-workshop.git`
+   - **Branch Specifier:** `*/main`
+   - **Script Path:** `Jenkinsfile`
+4. Installed Plugins: `git`, `workflow-aggregator` (Pipeline & Stage View), `junit`, `htmlpublisher`, `ws-cleanup`.
 
 ---
 
 ## 3. Live Classroom Filesystem Tour (`$JENKINS_HOME`)
-During Session 2.3, run these commands in a terminal on the projector to teach the exact syllabus topic **Jenkins filesystem layout**:
+During Day 2 Activity 08, run the inspection script in a terminal on the projector to teach **Jenkins filesystem layout**:
 
 ```bash
-# Default JENKINS_HOME on macOS
+./activities/08-day2-jenkins-filesystem/inspect_jenkins_home.sh
+```
+
+Or run individual commands:
+```bash
 ls -la ~/.jenkins
-
-# 1. Global configuration & installed plugins (.jpi files)
 head -n 20 ~/.jenkins/config.xml
-ls ~/.jenkins/plugins | grep -E "git|junit|workflow"
-
-# 2. Job definition & build history
-ls -la ~/.jenkins/jobs/toss-the-coin/
-ls -la ~/.jenkins/jobs/toss-the-coin/builds/
-
-# 3. Inspect Build #1's parsed JUnit XML results & archived artifacts!
+ls ~/.jenkins/plugins | grep -E "git|junit|workflow|html"
 ls -la ~/.jenkins/jobs/toss-the-coin/builds/1/
-head -n 30 ~/.jenkins/jobs/toss-the-coin/builds/1/junitResult.xml
-ls -la ~/.jenkins/jobs/toss-the-coin/builds/1/archive/
-
-# 4. Active Git checkout workspace
+head -n 25 ~/.jenkins/jobs/toss-the-coin/builds/1/junitResult.xml
 ls -la ~/.jenkins/workspace/toss-the-coin/
 ```
 

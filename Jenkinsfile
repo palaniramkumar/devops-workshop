@@ -12,7 +12,9 @@ pipeline {
         stage('2. Setup & Lint') {
             steps {
                 sh '''
-                    python3 -m venv .venv
+                    PYTHON_BIN="$(command -v /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 || command -v /usr/local/bin/python3 || command -v python3)"
+                    echo "Using Python: $PYTHON_BIN ($($PYTHON_BIN --version))"
+                    "$PYTHON_BIN" -m venv .venv
                     .venv/bin/pip install --upgrade pip
                     .venv/bin/pip install -r requirements.txt
                     .venv/bin/ruff check .
@@ -39,7 +41,7 @@ pipeline {
             steps {
                 sh '''
                     mkdir -p dist
-                    python3 -m zipfile -c dist/toss-the-coin-${BUILD_NUMBER}.zip coin_toss/ README.md
+                    .venv/bin/python -m zipfile -c dist/toss-the-coin-${BUILD_NUMBER}.zip coin_toss/ README.md
                 '''
             }
         }
