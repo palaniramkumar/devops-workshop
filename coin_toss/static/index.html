@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toss the Coin — Modern SE Workshop</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --silver: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .badge.buggy {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .coin-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 16px 0 22px;
+    }
+    .coin {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      color: #451a03;
+      border: 5px solid #fcd34d;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.35);
+      transition: transform 0.35s ease;
+    }
+    .coin.tails {
+      background: linear-gradient(135deg, #bae6fd, #0284c7);
+      color: #082f49;
+      border-color: #7dd3fc;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+    }
+    .coin.flipping { transform: rotateY(360deg) scale(1.08); }
+    .result-msg {
+      margin-top: 12px;
+      min-height: 24px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-heads { background: var(--gold); }
+    .btn-tails { background: var(--silver); }
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    .custom-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.15rem; font-weight: 800; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .error-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Toss the Coin</h1>
+      <span id="modeBadge" class="badge">Loading...</span>
+    </div>
+
+    <div class="coin-stage">
+      <div id="coin" class="coin">READY</div>
+      <div id="resultMsg" class="result-msg">Pick Heads or Tails to start!</div>
+    </div>
+
+    <div id="errorBanner" class="error-banner"></div>
+
+    <div class="controls">
+      <button class="btn-heads" onclick="playGuess('HEADS')">Call HEADS</button>
+      <button class="btn-tails" onclick="playGuess('TAILS')">Call TAILS</button>
+    </div>
+
+    <div class="custom-row">
+      <input id="customGuess" type="text" placeholder="Custom guess (e.g. heads)" />
+      <button class="btn-secondary" onclick="playCustomGuess()">Test Input</button>
+    </div>
+
+    <div class="custom-row">
+      <input id="batchCount" type="number" value="10" placeholder="Batch count" />
+      <button class="btn-secondary" onclick="tossMany()">Flip N Times</button>
+      <button class="btn-secondary" onclick="resetStats()">Reset</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div id="statTotal" class="stat-val">0</div><div class="stat-lbl">Total Tosses</div></div>
+      <div class="stat-box"><div id="statHeads" class="stat-val">0</div><div class="stat-lbl">Heads</div></div>
+      <div class="stat-box"><div id="statTails" class="stat-val">0</div><div class="stat-lbl">Tails</div></div>
+      <div class="stat-box"><div id="statStreak" class="stat-val">0</div><div class="stat-lbl">Streak</div></div>
+    </div>
+    <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="stat-box"><div id="statWins" class="stat-val">0</div><div class="stat-lbl">Wins</div></div>
+      <div class="stat-box"><div id="statBest" class="stat-val">0</div><div class="stat-lbl">Best Streak</div></div>
+      <div class="stat-box"><div id="statRate" class="stat-val">0%</div><div class="stat-lbl">Win Rate</div></div>
+    </div>
+  </div>
+
+  <script>
+    function showError(msg) {
+      const el = document.getElementById("errorBanner");
+      if (!msg) { el.style.display = "none"; el.textContent = ""; return; }
+      el.style.display = "block";
+      el.textContent = msg;
+    }
+
+    function updateStats(stats) {
+      document.getElementById("statTotal").textContent = stats.total;
+      document.getElementById("statHeads").textContent = stats.heads;
+      document.getElementById("statTails").textContent = stats.tails;
+      document.getElementById("statStreak").textContent = stats.current_streak;
+      document.getElementById("statWins").textContent = stats.wins;
+      document.getElementById("statBest").textContent = stats.best_streak;
+      document.getElementById("statRate").textContent = stats.win_rate + "%";
+    }
+
+    function animateCoin(outcome) {
+      const coin = document.getElementById("coin");
+      coin.classList.add("flipping");
+      setTimeout(() => {
+        coin.classList.remove("flipping");
+        coin.textContent = outcome;
+        coin.className = "coin " + (outcome === "TAILS" ? "tails" : "");
+      }, 220);
+    }
+
+    async function loadInitial() {
+      const res = await fetch("/api/stats");
+      const data = await res.json();
+      const badge = document.getElementById("modeBadge");
+      if (data.mode === "buggy") {
+        badge.textContent = "v0.1-beta (Untested!)";
+        badge.classList.add("buggy");
+      } else {
+        badge.textContent = "v1.0 (CI Verified)";
+      }
+      updateStats(data.stats);
+    }
+
+    async function playGuess(guess) {
+      showError("");
+      const res = await fetch("/api/toss", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ guess })
+      });
+      const data = await res.json();
+      if (!res.ok) { showError(`HTTP ${res.status}: ${data.error}`); return; }
+      animateCoin(data.outcome);
+      document.getElementById("resultMsg").textContent =
+        data.won ? `WIN! You called ${data.guess} and got ${data.outcome}!` : `MISSED! You called ${data.guess}, got ${data.outcome}.`;
+      updateStats(data.stats);
+    }
+
+    function playCustomGuess() {
+      const val = document.getElementById("customGuess").value;
+      playGuess(val);
+    }
+
+    async function tossMany() {
+      showError("");
+      const count = Number(document.getElementById("batchCount").value);
+      const res = await fetch("/api/toss", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ count })
+      });
+      const data = await res.json();
+      if (!res.ok) { showError(`HTTP ${res.status}: ${data.error}`); return; }
+      document.getElementById("resultMsg").textContent =
+        `Flipped ${data.count}x: ${data.heads} Heads (${data.heads_pct}%), ${data.tails} Tails (${data.tails_pct}%)`;
+      updateStats(data.stats);
+    }
+
+    async function resetStats() {
+      showError("");
+      const res = await fetch("/api/reset", { method: "POST" });
+      const data = await res.json();
+      document.getElementById("coin").textContent = "READY";
+      document.getElementById("coin").className = "coin";
+      document.getElementById("resultMsg").textContent = "Session reset!";
+      updateStats(data.stats);
+    }
+
+    loadInitial();
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+[project]
+name = "toss-the-coin-workshop"
+version = "1.0.0"
+description = "Interactive Toss the Coin demo app for Modern Software Engineering (26MCPC504) workshop"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v"
+
+[tool.coverage.run]
+source = ["coin_toss"]
+branch = true
+omit = [
+    # Legacy smelly file intentionally kept untested for Day 1 Refactoring demo
+    "coin_toss/legacy.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+# Ignore legacy.py code smells intentionally kept for the classroom demo
+exclude = ["coin_toss/legacy.py"]
