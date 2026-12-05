@@ -4,6 +4,9 @@ Welcome to the interactive **2-Day Workshop** aligned with **Modern Software Eng
 
 ---
 
+### Live Deployed App (Open on Phone or Browser!)
+- **Production Demo (Render.com):** https://toss-the-coin-workshop.onrender.com/ (health check: `/health`)
+
 ### Zero-Install Cloud Coding (Novice Students)
 Click **Fork** on GitHub, then click **`<> Code` → Codespaces → Create codespace on main** (`.devcontainer/devcontainer.json` installs Python 3.12, `pytest`, and `ruff` automatically!).
 
@@ -103,6 +106,7 @@ python3 tools/verify_workshop.py --repo palaniramkumar/devops-workshop
 | Document | Audience | Purpose |
 | :--- | :--- | :--- |
 | [Workshop Student Portal (HTML)](workshop-docs/index.html) | Students & Novices | GitHub Pages homepage (`https://palaniramkumar.github.io/devops-workshop/`) |
+| [Instructor Checklist & Scorecard Guide](workshop-docs/instructor-checklist-and-scorecard-guide.md) | Instructor | Pre-class setup, student prerequisites message, & how to show all 3 scorecards |
 | [Hosting Guide (Pages/Codespaces/Render)](workshop-docs/hosting-guide.md) | Instructor | 5-minute zero-cost hosting setup & Render.com CD instructions |
 | [Interactive Slide Deck (HTML)](workshop-docs/slides.html) | Instructor & Projector | 21-slide offline deck with links, activities, Q&A toggles & `N` Presenter Notes |
 | [Live Team Scoreboard (HTML)](workshop-docs/scoreboard.html) | Instructor | Offline team points tracker for Games 1–4 & Rapid Quizzes |

@@ -5,7 +5,7 @@ Keep this file open in a split terminal/tab during the workshop. All commands ru
 ---
 
 ## Pre-Workshop Checklist (15 mins before Day 1)
-- Open the Student Portal (`https://palaniramkumar.github.io/devops-workshop/`), [slides.html](slides.html), and [scoreboard.html](scoreboard.html) in browser tabs (see [hosting-guide.md](hosting-guide.md)).
+- Follow [instructor-checklist-and-scorecard-guide.md](instructor-checklist-and-scorecard-guide.md) (wake [https://toss-the-coin-workshop.onrender.com/health](https://toss-the-coin-workshop.onrender.com/health), open [slides.html](slides.html) & [scoreboard.html](scoreboard.html), and open the Student Portal `https://palaniramkumar.github.io/devops-workshop/`).
 ```bash
 cd /Users/ramkumar/Documents/workshop
 python3 -m venv .venv

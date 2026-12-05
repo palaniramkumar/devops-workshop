@@ -5,6 +5,7 @@
 ---
 
 ## Essential Workshop Links (Keep Open in Browser Tabs)
+- **Live Deployed Coin Toss App (Render.com):** https://toss-the-coin-workshop.onrender.com/
 - **Workshop Student Portal (GitHub Pages):** https://palaniramkumar.github.io/devops-workshop/
 - **GitHub Repository:** https://github.com/palaniramkumar/devops-workshop
 - **GitHub Issues:** https://github.com/palaniramkumar/devops-workshop/issues
@@ -169,7 +170,7 @@
 
 ## Slide 18: Continuous Integration (CI) vs Continuous Delivery (CD) *(Module 5)*
 - **CI:** Every commit/PR runs lint + JUnit + 80% coverage gate.
-- **CD:** Passing `main` builds package `toss-the-coin-release.zip` automatically (and can auto-deploy live via `render.yaml` + `/health`).
+- **CD:** Passing `main` packages `toss-the-coin-release.zip` and auto-deploys live to https://toss-the-coin-workshop.onrender.com/ (`render.yaml` + `/health`).
 - **Question to Students:** *"Why package the release zip only on `main` and not on unmerged Pull Requests?"*
   - **Answer:** Only reviewed, green code on `main` should become a release artifact.
 > **Presenter Notes (2:30–2:40):** Show the downloadable zip in GitHub Actions or Jenkins Build `#1` archive.
@@ -189,6 +190,7 @@
 ---
 
 ## Slide 21: Wrap-Up & Syllabus References (`26MCPC504`)
+- **Live App:** https://toss-the-coin-workshop.onrender.com/
 - **Student Portal:** https://palaniramkumar.github.io/devops-workshop/
 - **Repo:** https://github.com/palaniramkumar/devops-workshop
 - **Cheat Sheet:** [student-cheatsheet.md](student-cheatsheet.md)
