@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toss the Coin — Modern SE &amp; DevOps Workshop Portal</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 28px 20px 48px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 70%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .hero {
+      text-align: center;
+      padding: 24px 16px 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: 2.1rem; }
+    .sub { color: var(--muted); font-size: 1.05rem; margin: 0 auto; max-width: 680px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card h2 { margin: 0 0 8px; font-size: 1.15rem; color: #fff; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.94rem; line-height: 1.45; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      color: #0b1120;
+      background: var(--accent);
+    }
+    .btn.gold { background: var(--gold); }
+    .btn.green { background: var(--green); }
+    .btn.purple { background: var(--purple); }
+    .panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .panel h3 { margin: 0 0 12px; color: var(--accent); font-size: 1.15rem; }
+    ol, ul { margin: 8px 0; padding-left: 22px; line-height: 1.65; }
+    a { color: var(--accent); }
+    code {
+      background: #090d16;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #fde68a;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="pill">Modern Software Engineering (26MCPC504) • 2-Day Workshop</div>
+      <h1>Toss the Coin — Interactive Workshop Portal</h1>
+      <p class="sub">Zero DevOps background required. Fork the repo, code right in your browser with GitHub Codespaces, run automated tests, and watch CI/CD pipelines verify your work!</p>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <div>
+          <h2>1. Code in Browser (Codespaces)</h2>
+          <p>Zero Python or Git installation needed! Launch VS Code + Python 3.12 + pytest in 30 seconds.</p>
+        </div>
+        <a class="btn green" href="https://github.com/palaniramkumar/devops-workshop/fork" target="_blank">Fork &amp; Open Codespaces</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>2. Interactive Slides</h2>
+          <p>Follow along across Day 1 &amp; Day 2 with activities, student Q&amp;A toggles, and all workshop links.</p>
+        </div>
+        <a class="btn" href="slides.html">Open Slide Deck</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>3. Overnight Team Lab</h2>
+          <p>Pick 1 of 5 conflict-free coin-toss feature tracks, write tests (&ge; 85% cov), and open a PR.</p>
+        </div>
+        <a class="btn purple" href="https://github.com/palaniramkumar/devops-workshop/blob/main/workshop-docs/team-lab-assignment.md" target="_blank">View Lab Workbook</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h2>4. Live Team Scoreboard</h2>
+          <p>Track points across Bug Bounty, Code Smell Bingo, Coverage Hunter, Human CI/CD &amp; PRs.</p>
+        </div>
+        <a class="btn gold" href="scoreboard.html">Open Scoreboard</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>Novice 4-Step Quickstart (No Local Setup Required!)</h3>
+      <ol>
+        <li><strong>Fork the Repo:</strong> Click <strong>Fork</strong> at <a href="https://github.com/palaniramkumar/devops-workshop" target="_blank">github.com/palaniramkumar/devops-workshop</a> using your own GitHub account.</li>
+        <li><strong>Open in GitHub Codespaces:</strong> On <em>your</em> fork, click the green <strong>&lt;&gt; Code → Codespaces → Create codespace on main</strong> button.</li>
+        <li><strong>Run Tests &amp; App:</strong> Inside the Codespaces terminal, run <code>pytest</code> and <code>python3 -m coin_toss.web</code>!</li>
+        <li><strong>Submit Your Team PR:</strong> Create a branch, add your feature under <code>coin_toss/challenges/</code> + test under <code>tests/</code>, push, and click <strong>Contribute → Open Pull Request</strong>!</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="https://github.com/palaniramkumar/devops-workshop/blob/main/workshop-docs/student-cheatsheet.md" target="_blank">1-Page Student Cheat Sheet (Git, pytest ↔ JUnit 5, Mocking, Jenkins)</a></li>
+        <li><a href="https://github.com/palaniramkumar/devops-workshop/issues/new/choose" target="_blank">Claim a Team Lab Issue on GitHub</a></li>
+        <li><a href="https://github.com/palaniramkumar/devops-workshop/pulls" target="_blank">View Live Pull Requests</a> &amp; <a href="https://github.com/palaniramkumar/devops-workshop/actions" target="_blank">GitHub Actions CI/CD</a></li>
+        <li><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering" target="_blank">SWEBOK</a> • <a href="https://roadmap.sh/devops" target="_blank">DevOps Roadmap</a> • <a href="https://git-scm.com/docs" target="_blank">Official Git Docs</a></li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

@@ -276,7 +276,7 @@
     <div class="brand">
       <span>Toss the Coin — Modern SE &amp; DevOps (26MCPC504)</span>
       <span id="dayBadge" class="pill">Day 1</span>
-      <span id="slideCounter" style="color:var(--muted); font-size:0.85rem;">1 / 20</span>
+      <span id="slideCounter" style="color:var(--muted); font-size:0.85rem;">1 / 21</span>
     </div>
     <div class="controls">
       <select id="slideSelect" aria-label="Jump to slide"></select>
@@ -318,6 +318,7 @@
         </div>
       </div>
       <div class="links-bar">
+        <a class="link-chip" href="https://palaniramkumar.github.io/devops-workshop/" target="_blank">Student Portal (GitHub Pages)</a>
         <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop" target="_blank">GitHub Repo: palaniramkumar/devops-workshop</a>
         <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/actions" target="_blank">GitHub Actions</a>
         <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/issues" target="_blank">GitHub Issues</a>
@@ -621,10 +622,10 @@ failing_client.record_toss.side_effect = TimeoutError()
     </section>
 
     <!-- SLIDE 11 -->
-    <section class="slide" data-day="1" data-title="Overnight Team Lab Assignment" data-notes="3:15–3:30 | Form teams of 2-4. Walk through workshop-docs/team-lab-assignment.md and show how coin_toss/challenges/ prevents merge conflicts. Remind teams without local Python that they can use the GitHub browser editor directly!">
+    <section class="slide" data-day="1" data-title="Overnight Team Lab Assignment" data-notes="3:15–3:30 | Form teams of 2-4. Emphasize: click FORK on palaniramkumar/devops-workshop using YOUR OWN GitHub account, then open a PR back! Explain the AST Clone Detector & 2-commit Red-to-Green rule so students write original code.">
       <div class="slide-meta"><span>Block 1.5 • Overnight Team Lab</span><span>Due Before Day 2 Session 2.4</span></div>
-      <h1>Overnight Team Lab: 5 Conflict-Free Feature Tracks</h1>
-      <p>Teams of <strong>2–4</strong>: claim a GitHub Issue, build 1 track in <code>coin_toss/challenges/&lt;file&gt;.py</code> + tests in <code>tests/test_&lt;file&gt;.py</code> (<strong>≥ 85% coverage</strong>), and open a Pull Request!</p>
+      <h1>Overnight Team Lab: Fork → Build → Open PR!</h1>
+      <p>Teams of <strong>2–4</strong>: <strong>Fork</strong> <code>palaniramkumar/devops-workshop</code> → open in <strong>GitHub Codespaces</strong> (zero install!) or locally → build 1 track in <code>coin_toss/challenges/&lt;file&gt;.py</code> + tests (<strong>≥ 85% cov</strong>, <strong>≥ 2 commits</strong>) → open a PR back!</p>
       <table>
         <thead><tr><th>Track</th><th>File &amp; Function</th><th>Key Testing / DevOps Focus</th></tr></thead>
         <tbody>
@@ -636,14 +637,48 @@ failing_client.record_toss.side_effect = TimeoutError()
         </tbody>
       </table>
       <div class="links-bar">
-        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop" target="_blank">Clone: git clone https://github.com/palaniramkumar/devops-workshop.git</a>
-        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/issues/new/choose" target="_blank">Claim Team Issue on GitHub</a>
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/fork" target="_blank">1. Fork Repo on GitHub</a>
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/issues/new/choose" target="_blank">2. Claim Team Issue</a>
       </div>
       <div class="question-box">
         <div class="question-title">Question to Students</div>
-        Why did we give each team its own file under <code>coin_toss/challenges/</code> instead of everyone editing <code>engine.py</code>?
+        Why does the instructor run an <strong>AST Structural Clone Detector</strong> across all Pull Requests—even if two students rename all their variables?
         <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
-        <div class="answer-text">To avoid <strong>merge conflicts</strong> when 5 teams open Pull Requests simultaneously—clean modular architecture enables parallel DevOps!</div>
+        <div class="answer-text">AST normalization strips comments and renames local variables to generic tokens, catching copied logic automatically—just like real-world Static Analysis!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: DISTRIBUTED ARCHITECTURE -->
+    <section class="slide" data-day="2" data-title="Activity 10: Distributed Architecture & Fail-Open" data-notes="Day 2 Intro/Architecture Tie-in | Run ./activities/10-distributed-architecture/run_distributed_demo.sh! Flip coins as team-alpha and team-beta on :8000, show :8001/api/leaderboard, then kill Service B to prove Fail-Open resilience! Connect this to distributed student Forks + GitHub Actions!">
+      <div class="slide-meta"><span>Modules 3 &amp; 5 • Activity 10</span><span>Microservices, Pub/Sub &amp; Distributed CI</span></div>
+      <h1>Distributed Architecture: Microservices &amp; Forks</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>1. Distributed App (2 Services)</h2>
+          <ul>
+            <li><strong>Service A (<code>:8000</code>):</strong> <code>coin_toss.web</code> — flips coins &amp; publishes <code>TossEvent</code> JSON.</li>
+            <li><strong>Service B (<code>:8001</code>):</strong> <code>coin_toss.audit_service</code> — aggregates team leaderboard.</li>
+            <li><strong>Resilience:</strong> If Service B crashes, Service A logs <code>[Audit: offline]</code> and stays up!</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>2. Distributed Student DevOps</h2>
+          <ul>
+            <li><strong>Each student's Fork</strong> runs CI independently on GitHub Actions.</li>
+            <li><strong>Pull Requests</strong> feed back into <code>palaniramkumar/devops-workshop</code>.</li>
+            <li><strong><code>tools/verify_workshop.py</code></strong> aggregates PRs &amp; AST clones.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now — Activity 10</div>
+        Run <code>./activities/10-distributed-architecture/run_distributed_demo.sh</code> → toss on <a href="http://127.0.0.1:8000" target="_blank">:8000</a> → check <a href="http://127.0.0.1:8001/api/leaderboard" target="_blank">:8001/api/leaderboard</a> → kill Service B &amp; watch <code>[Audit: offline]</code>!
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        In a distributed system, why must Service A (Coin Game) <strong>fail open</strong> instead of crashing if Service B (Audit Leaderboard) goes down?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">Fault isolation! One non-critical microservice outage must never cascade and take down the entire user-facing application.</div>
       </div>
     </section>
 
@@ -819,8 +854,8 @@ git push -u origin team-a/my-feature
           <h2>Continuous Delivery (CD)</h2>
           <ul>
             <li>Triggered only when <code>main</code> passes all CI gates</li>
-            <li>Packages <code>toss-the-coin-release.zip</code></li>
-            <li>Uploads verified artifact ready for release</li>
+            <li>Packages <code>toss-the-coin-release.zip</code> automatically</li>
+            <li>Optional live cloud deploy via <code>render.yaml</code> + <code>/health</code></li>
             <li>Goal: <strong>Software is always ship-ready</strong></li>
           </ul>
         </div>
@@ -855,6 +890,10 @@ git push -u origin team-a/my-feature
             <li><strong>+50 pts:</strong> Eagle-Eye Reviewer (caught bug in peer PR)</li>
           </ul>
         </div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now</div>
+        Run <code>python3 tools/verify_workshop.py</code> → open <code>reports/workshop-prs.html</code> to inspect CI status &amp; AST clone alerts across all student forks, then review &amp; merge green PRs!
       </div>
       <div class="links-bar">
         <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/pulls" target="_blank">Review Team PRs on GitHub</a>
@@ -900,6 +939,7 @@ git push -u origin team-a/my-feature
         <div class="box">
           <h2>Workshop Links</h2>
           <ul>
+            <li><a href="https://palaniramkumar.github.io/devops-workshop/" target="_blank">Workshop Student Portal (Slides, Scoreboard &amp; Codespaces)</a></li>
             <li><a href="https://github.com/palaniramkumar/devops-workshop" target="_blank">GitHub Repo (palaniramkumar/devops-workshop)</a></li>
             <li><a href="https://github.com/palaniramkumar/devops-workshop/blob/main/workshop-docs/student-cheatsheet.md" target="_blank">Student 1-Page Cheat Sheet</a></li>
             <li><a href="https://github.com/palaniramkumar/devops-workshop/blob/main/workshop-docs/team-lab-assignment.md" target="_blank">Team Lab Workbook (5 Tracks)</a></li>

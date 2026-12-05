@@ -1,0 +1,13 @@
+Question,Answer 1,Answer 2,Answer 3,Answer 4,Time limit (sec),Correct answer
+"Why did calling random.choice directly inside a coin flip cause unit tests to fail randomly?",Syntax error,Flaky non-deterministic test,Slow CPU,Missing import,30,2
+"Which pattern lets us replace random.choice with a fixed outcome in unit tests?",Singleton,Dependency Injection / Mocking,Recursion,Inheritance,30,2
+"What are the 3 phases of Test-Driven Development (TDD)?","Write, Compile, Run","Red, Green, Refactor","Plan, Deploy, Delete","Build, Zip, Email",30,2
+"Which file in coin_toss/ was refactored to remove global state and print() side effects?",web.py,legacy.py,audit.py,__init__.py,30,2
+"What happens when you simulate a network timeout in unittest.mock?",Mock(side_effect=TimeoutError),Mock(delete=True),assertRaises(SyntaxError),os.kill(),30,1
+"Does 100% line coverage guarantee a program has zero bugs?","Yes, always","Only in Java","No — weak assertions still miss bugs","Only on Linux",30,3
+"What universal report format does pytest --junitxml produce for Jenkins?",JSON-LD,YAML,JUnit XML,CSV,30,3
+"In Jenkins $JENKINS_HOME, where are historical build logs and junitResult.xml stored?",plugins/,workspace/,jobs/<name>/builds/,userContent/,30,3
+"Why should students open Pull Requests from a branch/fork instead of pushing directly to main?",Git forbids main commits,Bypassing CI & review breaks builds for everyone,Branches run faster,GitHub charges per push,30,2
+"Why did our Coin Toss Web UI keep working even when the Audit Microservice went offline?",Fail-Open resilience pattern,Monolithic database lock,Manual restart,Hardcoded sleep,30,1
+"In our Human CI/CD Pipeline game, why did Linter reject messy code before Testing ran?",Random choice,Fail Fast saves build time,More RAM,No Git branch,30,2
+"What is the difference between Continuous Integration (CI) and Continuous Delivery (CD)?",CI tests every commit/PR; CD packages ship-ready artifacts,CI is manual; CD is email,CD replaces unit tests,They mean the exact same thing,30,1

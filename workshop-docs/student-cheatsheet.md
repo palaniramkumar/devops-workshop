@@ -4,14 +4,17 @@ Keep this handy during the workshop, your overnight team lab, and for exam revis
 
 ---
 
-## 1. Git & GitHub Workflow (Never Push Straight to `main`!)
+## 1. Git & GitHub Fork Workflow (Use Your Own GitHub Account!)
+*Workshop Portal:* `https://palaniramkumar.github.io/devops-workshop/` | *Zero-Install:* Click **Fork → `<> Code` → Codespaces**!
 ```bash
-git clone https://github.com/palaniramkumar/devops-workshop.git  # Copy repo to your laptop
+# If working locally after clicking "Fork" on https://github.com/palaniramkumar/devops-workshop:
+git clone https://github.com/<YOUR_USERNAME>/devops-workshop.git  # Clone YOUR fork
+cd devops-workshop
 git checkout -b team-a/my-feature     # Create a safe feature branch
 git status                            # See modified files
 git add coin_toss/challenges/ tests/  # Stage your changes
 git commit -m "feat: add track"       # Save snapshot with clear message
-git push -u origin team-a/my-feature  # Upload branch & open a Pull Request!
+git push -u origin team-a/my-feature  # Push to YOUR fork -> Open PR to palaniramkumar/devops-workshop!
 ```
 *Tip: Write `Closes #5` in your Pull Request description to auto-close GitHub Issue `#5` when merged.*
 

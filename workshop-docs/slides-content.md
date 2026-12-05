@@ -5,6 +5,7 @@
 ---
 
 ## Essential Workshop Links (Keep Open in Browser Tabs)
+- **Workshop Student Portal (GitHub Pages):** https://palaniramkumar.github.io/devops-workshop/
 - **GitHub Repository:** https://github.com/palaniramkumar/devops-workshop
 - **GitHub Issues:** https://github.com/palaniramkumar/devops-workshop/issues
 - **GitHub Actions (CI/CD):** https://github.com/palaniramkumar/devops-workshop/actions
@@ -110,11 +111,18 @@
 ---
 
 ## Slide 11: Overnight Team Lab Assignment *(Due Before Day 2 Session 2.4)*
-- **What We Are Doing Now:** Form teams of 2–4, walk through `workshop-docs/team-lab-assignment.md`, and show `coin_toss/challenges/` (5 conflict-free tracks: `series.py`, `weighted.py`, `scoring.py`, `analyzer.py`, `ranking.py`).
-- **Links:** Clone `https://github.com/palaniramkumar/devops-workshop.git` | Claim Issue at `https://github.com/palaniramkumar/devops-workshop/issues/new/choose`
-- **Question to Students:** *"Why did we put each team in its own file under `coin_toss/challenges/` instead of everyone editing `engine.py`?"*
-  - **Answer:** To avoid merge conflicts when 5 teams open PRs simultaneously!
-> **Presenter Notes (3:15–3:30):** Remind students without local Python/Git that Option B (GitHub browser editor) lets them submit a real PR and run GitHub Actions in the cloud!
+- **What We Are Doing Now:** Form teams of 2–4, **Fork** `https://github.com/palaniramkumar/devops-workshop` onto their own GitHub account, launch **GitHub Codespaces** (`<> Code → Codespaces` — zero local install!) or local `.venv`, build 1 conflict-free track in `coin_toss/challenges/` (`>= 85%` coverage, `>= 2` Red→Green commits), and open a PR back!
+- **Anti-Copy Check:** Instructor runs `tools/verify_workshop.py` (AST structural clone detection across all PRs).
+> **Presenter Notes (3:15–3:30):** Remind novice students that **GitHub Codespaces** (`.devcontainer/devcontainer.json`) gives them Python 3.12 + `pytest` right in the browser in 30 seconds, and Option C (GitHub web editor) needs zero terminal at all!
+
+---
+
+## Slide 12: Activity 10 — Distributed Architecture (`:8000` → `:8001` & Student Forks) *(Modules 3 & 5)*
+- **What We Are Doing Now:** Run `./activities/10-distributed-architecture/run_distributed_demo.sh`, toss as `team-alpha` & `team-beta` on `:8000`, view `http://127.0.0.1:8001/api/leaderboard`, kill Service B to observe `[Audit: offline]` (Fail-Open resilience!), and run `.venv/bin/pytest tests/test_distributed_e2e.py`.
+- **Distributed DevOps Parallel:** Every student's GitHub Fork runs CI independently, while `tools/verify_workshop.py` aggregates PRs & AST clones.
+- **Question to Students:** *"Why must Service A fail open instead of crashing when Service B goes offline?"*
+  - **Answer:** Fault isolation—one non-critical service outage must never take down the primary user experience.
+> **Presenter Notes (Day 2 Architecture Tie-in):** Great visual bridge between Module 3 (Microservices & Pub/Sub) and Module 5 (DevOps vs Software Architecture).
 
 ---
 
@@ -159,30 +167,29 @@
 
 ---
 
-## Slide 17: Continuous Integration (CI) vs Continuous Delivery (CD) *(Module 5)*
+## Slide 18: Continuous Integration (CI) vs Continuous Delivery (CD) *(Module 5)*
 - **CI:** Every commit/PR runs lint + JUnit + 80% coverage gate.
-- **CD:** Passing `main` builds package `toss-the-coin-release.zip` automatically.
+- **CD:** Passing `main` builds package `toss-the-coin-release.zip` automatically (and can auto-deploy live via `render.yaml` + `/health`).
 - **Question to Students:** *"Why package the release zip only on `main` and not on unmerged Pull Requests?"*
   - **Answer:** Only reviewed, green code on `main` should become a release artifact.
 > **Presenter Notes (2:30–2:40):** Show the downloadable zip in GitHub Actions or Jenkins Build `#1` archive.
 
 ---
 
-## Slide 18: Activity 09 — Game 4: Team PR Showcase & Leaderboard
-- **What We Are Doing Now:** Review 3–4 team PRs on GitHub (`.../pulls`) using the Peer Review Checklist; award badges on `scoreboard.html` (+100 Green on First Push, +75 Pipeline Rescuer, +50 Eagle-Eye Reviewer); merge green PRs!
-- **Question to Students:** *"If CI is already Green on a teammate's PR, why do we still do human Peer Review?"*
-  - **Answer:** CI verifies syntax and existing tests; humans verify clarity, design, and whether tests match requirements.
+## Slide 19: Activity 09 — Game 4: Team PR Showcase & Leaderboard
+- **What We Are Doing Now:** Run `python3 tools/verify_workshop.py` → open `reports/workshop-prs.html`, review 3–4 team PRs on GitHub (`.../pulls`), award badges on `scoreboard.html`, and merge green PRs!
 > **Presenter Notes (2:40–3:05):** Keep reviews encouraging; if a team's PR is Red, debug the CI log together and award Pipeline Rescuer points when fixed!
 
 ---
 
-## Slide 19: Day 2 Rapid-Fire Exam Quiz (`26MCPC504`)
-- **5 Questions (+25 pts each):** (1) Why protect `main`? (2) Report format for Jenkins (`JUnit XML`), (3) `workspace/` vs `builds/`, (4) Largest layer in Testing Pyramid (`Unit Tests`), (5) Difference between CI and CD.
+## Slide 20: Day 2 Rapid-Fire Exam Quiz (`26MCPC504`)
+- **Phone Quiz:** Import `workshop-docs/quiz-kahoot-import.csv` into Kahoot/Quizizz OR use these 5 rapid questions (**+25 pts each**): (1) Why protect `main`? (2) Report format for Jenkins (`JUnit XML`), (3) `workspace/` vs `builds/`, (4) Largest layer in Testing Pyramid (`Unit Tests`), (5) Difference between CI and CD.
 > **Presenter Notes (3:05–3:12):** Reveal answers on `slides.html` and crown the winning team on `scoreboard.html`!
 
 ---
 
-## Slide 20: Wrap-Up & Syllabus References (`26MCPC504`)
+## Slide 21: Wrap-Up & Syllabus References (`26MCPC504`)
+- **Student Portal:** https://palaniramkumar.github.io/devops-workshop/
 - **Repo:** https://github.com/palaniramkumar/devops-workshop
 - **Cheat Sheet:** [student-cheatsheet.md](student-cheatsheet.md)
 - **Syllabus Links:** SWEBOK (`https://www.computer.org/education/bodies-of-knowledge/software-engineering`), DevOps Roadmap (`https://roadmap.sh/devops`), Git Docs (`https://git-scm.com/docs`).

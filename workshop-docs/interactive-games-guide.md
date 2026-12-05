@@ -123,3 +123,16 @@ Run 5 questions at the end of Day 1 and 5 questions at the end of Day 2 (+25 pts
    - **A:** **Unit tests**, because they run in milliseconds, isolate bugs precisely, and cost very little to maintain compared to slow E2E tests.
 10. **Q:** *What is the difference between Continuous Integration (CI) and Continuous Delivery (CD)?*
     - **A:** **CI** automatically builds, lints, and tests code on every commit/PR; **CD** ensures every passing build produces a deployable, release-ready artifact automatically.
+
+> **Phone Quiz Option:** Import [quiz-kahoot-import.csv](quiz-kahoot-import.csv) into **Kahoot** or **Quizizz** so every student answers on their phone with shuffled question/answer order!
+
+---
+
+## Game 5: Sabotage & Rescue (Optional 15-Min Day 2 Team Exchange)
+**Goal:** Teach adversarial edge-case testing & AST verification in a fun peer challenge.
+
+1. Pair up two teams (**Team A** and **Team B**).
+2. Team A picks one of Team B's functions in `coin_toss/challenges/` and secretly introduces **1 subtle bug** (without changing the function name!).
+3. Team B has **5 minutes** to write a new `pytest` test that **catches Team A's sabotage** (**+75 Pipeline Rescuer** points!).
+4. Run the instructor PR verifier (`python3 tools/verify_workshop.py`) on projector to show verified CI status + **AST Structural Clone Detection** across all student PRs!
+   *(Instructor Note: If GitHub shows **"Approve and run"** on first-time contributor fork PRs, click it live or configure **Settings → Actions → General → Fork pull request workflows** before Day 2.)*

@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: toss-the-coin-workshop
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: HOST=0.0.0.0 python3 -m coin_toss.web
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"

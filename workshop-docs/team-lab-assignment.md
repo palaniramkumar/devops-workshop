@@ -5,11 +5,21 @@
 
 ---
 
-## Step 0: Setup (Choose Local OR Browser-Only)
+## Step 0: Setup (Choose the Easiest Option for You!)
 
-### Option A: Local Setup (Recommended if you have Python 3 + Git)
+### Option A: 1-Click GitHub Codespaces (Easiest — Zero Local Install!)
+1. Click **Fork** at the top-right of `https://github.com/palaniramkumar/devops-workshop`.
+2. On **your fork**, click the green **`<> Code` → Codespaces → Create codespace on main** button!
+3. After ~30 seconds, VS Code opens in your browser with Python 3.12, `pytest`, and `ruff` ready—just run:
+   ```bash
+   pytest
+   ```
+
+### Option B: Fork & Clone Locally (If you have Python 3 + Git)
+1. Click **Fork** at the top-right of `https://github.com/palaniramkumar/devops-workshop` (creates `<YOUR_USERNAME>/devops-workshop` under **your own** GitHub account!).
+2. Clone **your fork** and verify tests pass:
 ```bash
-git clone https://github.com/palaniramkumar/devops-workshop.git
+git clone https://github.com/<YOUR_GITHUB_USERNAME>/devops-workshop.git
 cd devops-workshop
 python3 -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
@@ -17,11 +27,11 @@ pip install -r requirements.txt
 pytest
 ```
 
-### Option B: Browser-Only Fallback (Zero Local Install!)
-No Python or Git installed? No problem!
-1. Fork/open the GitHub repo in your browser.
-2. Click **Add file → Create new file** (or press `.` to open GitHub's web editor).
-3. Create your file under `coin_toss/challenges/` and your test under `tests/`, commit to a **new branch**, and open a **Pull Request**—GitHub Actions will run `ruff` and `pytest` for you in the cloud!
+### Option C: Browser-Only Quick Edit (No Terminal Needed!)
+No Codespaces quota or local Python? No problem!
+1. Click **Fork** on `https://github.com/palaniramkumar/devops-workshop` in your browser.
+2. On **your fork**, click **Add file → Create new file** (or press `.` to open GitHub's web editor).
+3. Create your file under `coin_toss/challenges/` and your test under `tests/`, commit to a **new branch**, and click **Contribute → Open Pull Request** back to **`palaniramkumar/devops-workshop` (`main`)**—GitHub Actions will run `ruff` and `pytest`!
 
 ---
 
@@ -84,7 +94,9 @@ Implement `assign_player_rank(wins: int, total_games: int) -> str`:
 
 ---
 
-## Step 4: Push Branch & Open Pull Request
+## Step 4: Push to Your Fork, Show Red→Green Commits & Open Pull Request
+
+> **Originality & Proof-of-Work Rule:** Write your team's own code! On Day 2, the instructor runs an **AST Structural Clone Detector** (`tools/verify_workshop.py`) across all Pull Requests—renaming variables or deleting comments won't hide copied code! Make at least **2 commits** (Commit 1: initial test/stub, Commit 2: passing fix & coverage).
 
 ```bash
 git checkout -b team-<yourname>/<track>
@@ -93,7 +105,7 @@ git commit -m "feat(<track>): add <feature> with unit tests"
 git push -u origin team-<yourname>/<track>
 ```
 
-Open a **Pull Request** targeting `main` and include `Closes #<issue-number>` in the PR description!
+Open a **Pull Request** on GitHub from **your fork's branch** targeting **`palaniramkumar/devops-workshop` (`main`)** and include `Closes #<issue-number>` in the PR description!
 
 ---
 

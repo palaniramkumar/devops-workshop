@@ -170,6 +170,10 @@
 
     <div id="errorBanner" class="error-banner"></div>
 
+    <div class="custom-row">
+      <input id="playerName" type="text" value="team-alpha" placeholder="Player / Team name" />
+    </div>
+
     <div class="controls">
       <button class="btn-heads" onclick="playGuess('HEADS')">Call HEADS</button>
       <button class="btn-tails" onclick="playGuess('TAILS')">Call TAILS</button>
@@ -242,16 +246,22 @@
 
     async function playGuess(guess) {
       showError("");
+      const player = document.getElementById("playerName").value.trim() || "anonymous";
       const res = await fetch("/api/toss", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ guess })
+        body: JSON.stringify({ guess, player })
       });
       const data = await res.json();
       if (!res.ok) { showError(`HTTP ${res.status}: ${data.error}`); return; }
       animateCoin(data.outcome);
+      const auditTag = data.audit_status && data.audit_status !== "disabled"
+        ? ` [Audit: ${data.audit_status}]`
+        : "";
       document.getElementById("resultMsg").textContent =
-        data.won ? `WIN! You called ${data.guess} and got ${data.outcome}!` : `MISSED! You called ${data.guess}, got ${data.outcome}.`;
+        (data.won
+          ? `WIN! You called ${data.guess} and got ${data.outcome}!`
+          : `MISSED! You called ${data.guess}, got ${data.outcome}.`) + auditTag;
       updateStats(data.stats);
     }
 

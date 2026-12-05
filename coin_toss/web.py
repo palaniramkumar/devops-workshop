@@ -2,6 +2,8 @@
 
 import json
 import os
+import urllib.error
+import urllib.request
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -71,9 +73,11 @@ class AppState:
         self,
         buggy: bool = False,
         selector: Callable[[Sequence[str]], str] | None = None,
+        audit_url: str | None = None,
     ) -> None:
         self.buggy = buggy
         self.selector = selector
+        self.audit_url = audit_url
         self.tosser = self._make_tosser()
 
     def _make_tosser(self) -> CoinTosser:
@@ -84,6 +88,25 @@ class AppState:
     def reset(self) -> dict:
         self.tosser = self._make_tosser()
         return self.tosser.stats.to_dict()
+
+    def publish_audit_event(self, player: str, guess: str, outcome: str, won: bool) -> str:
+        """Publish toss outcome to Service B (fail-open if Service B is offline)."""
+        if not self.audit_url:
+            return "disabled"
+        payload = json.dumps(
+            {"player": player, "guess": guess, "outcome": outcome, "won": won}
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            self.audit_url,
+            data=payload,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=1.5) as resp:
+                return "recorded" if 200 <= resp.status < 300 else "offline"
+        except (OSError, TimeoutError, urllib.error.URLError, ValueError):
+            return "offline"
 
 
 def make_handler(app_state: AppState) -> type[BaseHTTPRequestHandler]:
@@ -154,6 +177,13 @@ def make_handler(app_state: AppState) -> type[BaseHTTPRequestHandler]:
                 try:
                     if "guess" in data:
                         result = app_state.tosser.predict(data["guess"])
+                        player = str(data.get("player") or "anonymous")
+                        result["audit_status"] = app_state.publish_audit_event(
+                            player=player,
+                            guess=result["guess"],
+                            outcome=result["outcome"],
+                            won=result["won"],
+                        )
                         self._send_json(HTTPStatus.OK, result)
                     elif "count" in data:
                         result = app_state.tosser.toss_many(data["count"])
@@ -186,9 +216,10 @@ def create_server(
     port: int = 8000,
     buggy: bool = False,
     selector: Callable[[Sequence[str]], str] | None = None,
+    audit_url: str | None = None,
 ) -> ThreadingHTTPServer:
     """Create and return an HTTP server instance without starting the forever loop."""
-    state = AppState(buggy=buggy, selector=selector)
+    state = AppState(buggy=buggy, selector=selector, audit_url=audit_url)
     handler_cls = make_handler(state)
     return ThreadingHTTPServer((host, port), handler_cls)
 
@@ -198,9 +229,12 @@ def main() -> None:
     host = os.environ.get("HOST", "127.0.0.1")
     port = int(os.environ.get("PORT", "8000"))
     buggy = os.environ.get("DEMO_BUGS", "0") == "1"
-    server = create_server(host=host, port=port, buggy=buggy)
+    audit_url = os.environ.get("AUDIT_URL")
+    server = create_server(host=host, port=port, buggy=buggy, audit_url=audit_url)
     mode_label = "v0.1-beta (DEMO_BUGS=1)" if buggy else "v1.0 (Clean)"
     print(f"Toss the Coin [{mode_label}] running at http://{host}:{port}")
+    if audit_url:
+        print(f"Publishing TossEvents -> {audit_url}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
