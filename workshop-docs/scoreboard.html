@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop Live Team Scoreboard</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      padding: 28px;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1050px; margin: 0 auto; }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    h1 { margin: 0; font-size: 1.8rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .team-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.2s;
+    }
+    .team-card.leader { border-color: var(--gold); box-shadow: 0 0 24px rgba(245, 158, 11, 0.2); }
+    .team-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .team-name {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      width: 65%;
+    }
+    .score { font-size: 2rem; font-weight: 900; color: var(--gold); }
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    button:hover { border-color: var(--accent); }
+    .btn-add { border-color: rgba(34, 197, 94, 0.45); color: #bbf7d0; }
+    .btn-sub { border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+    .legend {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Workshop Live Team Scoreboard</h1>
+        <div style="color:var(--muted); font-size:0.92rem;">Toss the Coin — Modern SE &amp; DevOps (26MCPC504)</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button onclick="addTeam()">+ Add Team</button>
+        <button class="btn-sub" onclick="resetAll()">Reset All</button>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <div class="legend">
+      <strong>Point Guide:</strong>
+      +25 Quiz / Code Smell &nbsp;|&nbsp;
+      +50 Coverage Hunter / Eagle-Eye PR Review &nbsp;|&nbsp;
+      +75 Pipeline Rescuer &nbsp;|&nbsp;
+      +100 Bug Bounty / Human Pipeline / Green on First Push
+    </div>
+  </div>
+
+  <script>
+    const KEY = "workshop_scoreboard_v1";
+    const DEFAULT_TEAMS = [
+      { name: "Team Heads", score: 0 },
+      { name: "Team Tails", score: 0 },
+      { name: "Team Pipeline", score: 0 },
+      { name: "Team Jenkins", score: 0 },
+      { name: "Team Mock", score: 0 },
+      { name: "Team Refactor", score: 0 },
+    ];
+
+    let teams = JSON.parse(localStorage.getItem(KEY) || "null") || structuredClone(DEFAULT_TEAMS);
+
+    function save() { localStorage.setItem(KEY, JSON.stringify(teams)); }
+
+    function render() {
+      const maxScore = Math.max(...teams.map((t) => t.score), 0);
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      teams.forEach((t, idx) => {
+        const card = document.createElement("div");
+        card.className = "team-card" + (maxScore > 0 && t.score === maxScore ? " leader" : "");
+        card.innerHTML = `
+          <div class="team-head">
+            <input class="team-name" value="${t.name.replace(/"/g, "&quot;")}" onchange="renameTeam(${idx}, this.value)" />
+            <div class="score">${t.score}</div>
+          </div>
+          <div class="btns">
+            <button class="btn-add" onclick="addPoints(${idx}, 25)">+25</button>
+            <button class="btn-add" onclick="addPoints(${idx}, 50)">+50</button>
+            <button class="btn-add" onclick="addPoints(${idx}, 75)">+75</button>
+            <button class="btn-add" onclick="addPoints(${idx}, 100)">+100</button>
+            <button class="btn-sub" onclick="addPoints(${idx}, -25)">-25</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function addPoints(idx, delta) {
+      teams[idx].score = Math.max(0, teams[idx].score + delta);
+      save();
+      render();
+    }
+    function renameTeam(idx, val) {
+      teams[idx].name = val.trim() || `Team ${idx + 1}`;
+      save();
+      render();
+    }
+    function addTeam() {
+      teams.push({ name: `Team ${teams.length + 1}`, score: 0 });
+      save();
+      render();
+    }
+    function resetAll() {
+      teams = structuredClone(DEFAULT_TEAMS);
+      save();
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -81,8 +81,10 @@ View the visual line-by-line coverage report by opening `htmlcov/index.html` in 
 
 | Document | Audience | Purpose |
 | :--- | :--- | :--- |
+| [Interactive Slide Deck (HTML)](workshop-docs/slides.html) | Instructor & Projector | 20-slide offline deck with links, activities, Q&A toggles & `N` Presenter Notes |
+| [Live Team Scoreboard (HTML)](workshop-docs/scoreboard.html) | Instructor | Offline team points tracker for Games 1–4 & Rapid Quizzes |
 | [2-Day Agenda](workshop-docs/agenda-2-days.md) | Instructor & Faculty | Minute-by-minute 3.5h/day schedule mapped to `26MCPC504` |
-| [Slides & Concepts Deck](workshop-docs/slides-content.md) | Instructor | Beginner-friendly analogies, Mermaid diagrams, & `pytest` ↔ `JUnit 5` table |
+| [Slides & Presenter Notes (MD)](workshop-docs/slides-content.md) | Instructor | Printable/readable Markdown version of all 20 slides & speaker notes |
 | [Live Demo Script](workshop-docs/live-demo-script.md) | Instructor | Exact terminal commands, expected outputs & "break-on-purpose" moments |
 | [Interactive Games Guide](workshop-docs/interactive-games-guide.md) | Instructor | Rules & printable cards for 4 classroom games + 10-question exam quiz |
 | [Overnight Team Lab Workbook](workshop-docs/team-lab-assignment.md) | Students | Day 1→Day 2 team challenge (5 tracks, TDD, Coverage, Git PRs) |

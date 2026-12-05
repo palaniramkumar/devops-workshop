@@ -28,13 +28,14 @@ If you prefer running Jenkins only in an open terminal window (`Ctrl+C` to stop)
 
 ---
 
-## 2. Pipeline Job Configuration (`toss-the-coin`)
-1. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) and sign in.
-2. Job name: `toss-the-coin` (Type: **Pipeline**).
-3. Under **Pipeline → Definition**, **Pipeline script from SCM** → **Git**:
+## 2. Pipeline Jobs Configuration
+1. Open [http://127.0.0.1:8080](http://127.0.0.1:8080) and sign in (`admin` / `admin`).
+2. **Main Job — `toss-the-coin`** (Type: **Pipeline**, tracks `*/main`):
    - **Repository URL:** `https://github.com/palaniramkumar/devops-workshop.git`
    - **Branch Specifier:** `*/main`
    - **Script Path:** `Jenkinsfile`
+3. **Bug Demo Job — `toss-the-coin-bugfix-demo`** (Type: **Pipeline**, tracks `*/demo/live-bugfix-pr`):
+   - Pre-staged with Build `#1` failing 3 JUnit tests (`ZeroDivisionError`) so students can compare a **Green `main`** pipeline vs a **Red failing PR** pipeline right on the Jenkins dashboard!
 4. Installed Plugins: `git`, `workflow-aggregator` (Pipeline & Stage View), `junit`, `htmlpublisher`, `ws-cleanup`.
 
 ---

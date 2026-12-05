@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern SE & DevOps Workshop (26MCPC504) — Interactive Slides</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --red: #ef4444;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .pill.day2 {
+      background: rgba(167, 139, 250, 0.16);
+      color: var(--purple);
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    button, select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--gold);
+      color: #fde68a;
+    }
+    .progress-track {
+      height: 4px;
+      background: #1e293b;
+      flex-shrink: 0;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--purple));
+      transition: width 0.2s ease;
+    }
+    .stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 26px 42px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1100px;
+      background: radial-gradient(circle at top right, #1e293b 0%, #111827 72%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 36px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+    }
+    .slide.active { display: block; }
+    .slide-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    h1 { margin: 0 0 14px; font-size: 2rem; line-height: 1.2; color: #ffffff; }
+    h2 { margin: 16px 0 8px; font-size: 1.15rem; color: var(--accent); }
+    p, li { font-size: 1.05rem; line-height: 1.55; }
+    ul, ol { margin: 8px 0 12px; padding-left: 22px; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    code {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+      color: #fde68a;
+    }
+    pre {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 12px 0;
+    }
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .stage { padding: 14px; }
+      .slide { padding: 20px; }
+    }
+    .box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .activity-box {
+      margin-top: 14px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .activity-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+    .question-box {
+      margin-top: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .question-title {
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .answer-btn {
+      margin-top: 8px;
+      background: rgba(245, 158, 11, 0.22);
+      border-color: var(--gold);
+      color: #fef3c7;
+      font-size: 0.82rem;
+    }
+    .answer-text {
+      display: none;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(245, 158, 11, 0.4);
+      color: #fde68a;
+      font-size: 0.98rem;
+    }
+    .answer-text.shown { display: block; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th { background: #0f172a; color: var(--accent); }
+    .links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .link-chip {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+    }
+    .notes-drawer {
+      display: none;
+      background: #090d16;
+      border-top: 2px solid var(--gold);
+      padding: 12px 24px;
+      max-height: 22vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .notes-body { font-size: 0.94rem; color: #e2e8f0; line-height: 1.45; }
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .flow-step {
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .flow-arrow { color: var(--gold); font-weight: 900; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <span>Toss the Coin — Modern SE &amp; DevOps (26MCPC504)</span>
+      <span id="dayBadge" class="pill">Day 1</span>
+      <span id="slideCounter" style="color:var(--muted); font-size:0.85rem;">1 / 20</span>
+    </div>
+    <div class="controls">
+      <select id="slideSelect" aria-label="Jump to slide"></select>
+      <button onclick="prevSlide()">← Prev</button>
+      <button onclick="nextSlide()">Next →</button>
+      <button id="notesBtn" onclick="toggleNotes()">Notes (N)</button>
+      <button onclick="toggleFullscreen()">Fullscreen (F)</button>
+      <a class="link-chip" href="scoreboard.html" target="_blank">Scoreboard</a>
+    </div>
+  </div>
+  <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+
+  <main class="stage">
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-day="1" data-title="Welcome & Workshop Links" data-notes="0:00–0:05 | Welcome students warmly! Ask who has heard 'DevOps' or 'CI/CD' before (expect very few hands). Put the GitHub URL on screen so curious students can bookmark it right away. Open scoreboard.html in a second browser tab.">
+      <div class="slide-meta"><span>Welcome &amp; Setup</span><span>Modules 4 &amp; 5</span></div>
+      <h1>Modern Software Engineering &amp; DevOps Workshop</h1>
+      <p><strong>2-Day Interactive Hands-On Workshop (3.5 hrs/day)</strong> — Zero DevOps background required!</p>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Day 1: Clean Code &amp; Automated Testing</h2>
+          <ul>
+            <li>User Story → Live <strong>Toss the Coin</strong> App</li>
+            <li>Game 1: Rigged Coin Bug Bounty (Manual Testing)</li>
+            <li>Code Smells &amp; Refactoring (<code>legacy.py</code> → <code>engine.py</code>)</li>
+            <li>Unit Testing, JUnit 5 ↔ <code>pytest</code> &amp; TDD</li>
+            <li>Mocking Randomness &amp; External APIs + Coverage</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>Day 2: Git, CI/CD Pipelines &amp; Jenkins</h2>
+          <ul>
+            <li>Game 3: The Human CI/CD Pipeline (Room Roleplay)</li>
+            <li>Git Branching, Issues &amp; Pull Requests</li>
+            <li>Live Bug → Red CI → On-the-Fly Fix → Push → Merge</li>
+            <li>Jenkins Build Server, Plugins &amp; <code>$JENKINS_HOME</code></li>
+            <li>Game 4: Team Lab PR Showcase &amp; CD Release</li>
+          </ul>
+        </div>
+      </div>
+      <div class="links-bar">
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop" target="_blank">GitHub Repo: palaniramkumar/devops-workshop</a>
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/actions" target="_blank">GitHub Actions</a>
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/issues" target="_blank">GitHub Issues</a>
+        <a class="link-chip" href="http://127.0.0.1:8000" target="_blank">Local App (:8000)</a>
+        <a class="link-chip" href="http://127.0.0.1:8080" target="_blank">Local Jenkins (:8080)</a>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students (Show of Hands)</div>
+        Has your code ever worked perfectly on your laptop and crashed on your friend's or professor's laptop during viva?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Key Takeaway</button>
+        <div class="answer-text">That gap—"works on my machine" vs "works everywhere automatically"—is exactly why Automated Testing &amp; DevOps exist!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-day="1" data-title="User Story, MVP & Toss the Coin App" data-notes="0:05–0:15 | Tie Module 1 (Agile User Stories, MVP, A/B Testing) to our simple Toss the Coin app. Explain why we start with an MVP instead of a huge app.">
+      <div class="slide-meta"><span>Block 1.1</span><span>Modules 1 &amp; 3 Bridge</span></div>
+      <h1>From Agile User Story to MVP: Toss the Coin</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Our Agile User Story</h2>
+          <p><em>"As a player, I want to predict <strong>Heads</strong> or <strong>Tails</strong>, track my <strong>win streak</strong>, and see my <strong>win percentage</strong> so I can compete with friends."</em></p>
+          <h2>MVP Features</h2>
+          <ul>
+            <li>Web UI + JSON REST API (<code>/api/toss</code>, <code>/api/stats</code>, <code>/health</code>)</li>
+            <li>Single flip &amp; Batch flip (<code>Flip N Times</code>)</li>
+            <li>A/B Testing ready: fair coin vs weighted/bonus modes</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>App Data Model (<code>GameStats</code>)</h2>
+          <pre>{
+  "total": 10,
+  "heads": 6,
+  "tails": 4,
+  "predictions": 10,
+  "wins": 6,
+  "current_streak": 2,
+  "best_streak": 4,
+  "win_rate": 60.0
+}</pre>
+        </div>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        Before writing tests, look at <code>win_rate</code> above: what happens if <code>predictions == 0</code> when a brand-new user opens the app?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text"><code>wins / predictions</code> becomes <code>0 / 0</code> → <strong>ZeroDivisionError crash</strong> unless we guard against empty history!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide" data-day="1" data-title="Activity 01: Game 1 Bug Bounty" data-notes="0:15–0:30 | Run ./activities/01-day1-bug-bounty/run_buggy_app.sh and open http://127.0.0.1:8000. Point at the red v0.1-beta badge. Give teams 3 minutes to shout inputs. Award +100 pts on scoreboard.html for each of the 3 bugs found, then run pytest tests/test_api_e2e.py to blow their minds with speed.">
+      <div class="slide-meta"><span>Block 1.1 • Activity 01</span><span>Module 5: Manual Testing</span></div>
+      <h1>Game 1: Rigged Coin Bug Bounty (Manual Testing)</h1>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now (Live Demo)</div>
+        Launch the untested v0.1-beta app: <code>./activities/01-day1-bug-bounty/run_buggy_app.sh</code> → open <a href="http://127.0.0.1:8000" target="_blank">http://127.0.0.1:8000</a>.<br/>
+        <strong>Challenge:</strong> Teams have <strong>3 minutes</strong> to shout inputs &amp; actions to break the app! (<strong>+100 pts per bug found</strong>)
+      </div>
+      <table>
+        <thead><tr><th>Bug #</th><th>How to Trigger It</th><th>Observed Failure</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Bug #1</strong></td><td>Type lowercase <code>heads</code> in Custom Guess</td><td>HTTP 400: Case-sensitivity crash!</td></tr>
+          <tr><td><strong>Bug #2</strong></td><td>Win once, then lose once</td><td>Streak stays at <code>1</code> instead of resetting to <code>0</code>!</td></tr>
+          <tr><td><strong>Bug #3</strong></td><td>Set Batch Count to <code>0</code> → Flip N Times</td><td>HTTP 500: <code>ZeroDivisionError</code> server crash!</td></tr>
+        </tbody>
+      </table>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        50 people just spent 3 minutes finding 3 bugs manually. What happens if a developer edits one line tomorrow—do we repeat all clicks manually?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">Manual regression doesn't scale! Automated tests (<code>pytest</code> / <code>JUnit</code>) verify all 3 rules—plus 20+ more—in under <strong>0.5 seconds</strong>.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-day="1" data-title="Activity 02: Code Smells & Refactoring" data-notes="0:30–1:10 | Project coin_toss/legacy.py. Give teams 60 seconds for Game 2A: Code Smell Bingo (+25 pts per smell). Then run python3 activities/02-day1-code-smells-refactoring/demo_legacy_smells.py and compare with coin_toss/engine.py.">
+      <div class="slide-meta"><span>Block 1.2 • Activity 02</span><span>Module 4: Refactoring &amp; Smells</span></div>
+      <h1>Code Smells &amp; Refactoring (<code>legacy.py</code> → <code>engine.py</code>)</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Before: <code>coin_toss/legacy.py</code></h2>
+          <ul>
+            <li>Global variables (<code>TOTAL</code>, <code>WINS</code>, <code>STREAK</code>)</li>
+            <li>Hardcoded <code>random.randint(0, 1)</code></li>
+            <li><code>print()</code> mixed inside game math</li>
+            <li>Duplicated <code>if/elif</code> blocks &amp; magic numbers (<code>10</code>, <code>50</code>)</li>
+            <li><code>"banana"</code> silently returns <code>False</code></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>After: <code>coin_toss/engine.py</code></h2>
+          <ul>
+            <li>Isolated <code>GameStats</code> dataclass per instance</li>
+            <li>Injectable <code>selector</code> (Dependency Injection!)</li>
+            <li>Pure <code>dict</code> return values (works in Web, CLI, tests)</li>
+            <li>Single <code>normalize_choice()</code> helper</li>
+            <li>Explicit <code>ValueError</code> on invalid inputs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now — Game 2A: Code Smell Bingo</div>
+        1. 60-second sprint: list every smell in <code>coin_toss/legacy.py</code> (<strong>+25 pts each</strong>).<br/>
+        2. Run <code>python3 activities/02-day1-code-smells-refactoring/demo_legacy_smells.py</code> to see global state leak live!
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        What is the golden rule of <strong>Refactoring</strong>? Does refactoring add new features?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text"><strong>No!</strong> Refactoring improves internal code structure (readability, testability, coupling) <strong>without changing external behavior</strong>.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-day="1" data-title="Activity 03: Unit Testing & Flaky Randomness" data-notes="1:10–1:30 | Run python3 activities/03-day1-unit-tests-tdd/demo_flaky_test.py so students literally see PASS/FAIL alternating randomly! Then show CoinTosser(selector=lambda _s: HEADS) in tests/test_engine.py.">
+      <div class="slide-meta"><span>Block 1.3 • Activity 03</span><span>Modules 4 &amp; 5: Unit Testing &amp; Testability</span></div>
+      <h1>How Do You Unit Test Randomness?!</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>The Flaky Test Problem</h2>
+          <pre>tosser = CoinTosser()  # uses random.choice
+assert tosser.toss() == "HEADS"
+# Passes 50% of the time, FAILS 50%!</pre>
+          <p>A test that randomly passes/fails is called a <strong>Flaky Test</strong>—it destroys trust in CI.</p>
+        </div>
+        <div class="box">
+          <h2>The Fix: Dependency Injection</h2>
+          <pre>tosser = CoinTosser(selector=lambda _: "HEADS")
+assert tosser.toss() == "HEADS"
+# Passes 100.00% of the time in 1ms!</pre>
+          <p>In production, <code>CoinTosser()</code> defaults to <code>random.choice</code>.</p>
+        </div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now</div>
+        Run <code>python3 activities/03-day1-unit-tests-tdd/demo_flaky_test.py</code>, then inspect <code>tests/test_engine.py</code>.
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        If a CI pipeline fails randomly once every 5 builds due to an unmocked random test, what will developers eventually start doing?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">They start ignoring red builds ("probably just the flaky test again!")—and real bugs slip straight into production!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-day="1" data-title="Exam Bridge: JUnit 5 vs pytest & JUnit XML" data-notes="1:30–1:45 | Crucial slide for MITE 26MCPC504 exam prep! Run .venv/bin/pytest tests/test_engine.py --junitxml=reports/junit.xml and cat reports/junit.xml so they see the actual XML consumed by Jenkins.">
+      <div class="slide-meta"><span>Block 1.3 • Exam Alignment</span><span>Module 5: JUnit &amp; Reporting</span></div>
+      <h1><code>pytest</code> ↔ Java <code>JUnit 5</code> Cheat Sheet</h1>
+      <table>
+        <thead><tr><th>Concept</th><th>Python (<code>pytest</code> + <code>unittest.mock</code>)</th><th>Java (<code>JUnit 5</code> + <code>Mockito</code>)</th></tr></thead>
+        <tbody>
+          <tr><td>Test Method</td><td><code>def test_win_rate():</code></td><td><code>@Test void testWinRate() {}</code></td></tr>
+          <tr><td>Assertion</td><td><code>assert result == "HEADS"</code></td><td><code>assertEquals("HEADS", result);</code></td></tr>
+          <tr><td>Exception Check</td><td><code>with pytest.raises(ValueError):</code></td><td><code>assertThrows(IllegalArgumentException.class, ...);</code></td></tr>
+          <tr><td>Parameterized</td><td><code>@pytest.mark.parametrize(...)</code></td><td><code>@ParameterizedTest @CsvSource(...)</code></td></tr>
+          <tr><td>Mock Object</td><td><code>Mock()</code> / <code>patch(...)</code></td><td><code>Mockito.mock(...)</code> / <code>when(...).thenReturn(...)</code></td></tr>
+          <tr><td>CI Report Output</td><td><code>--junitxml=reports/junit.xml</code></td><td><code>target/surefire-reports/*.xml</code> (JUnit XML)</td></tr>
+        </tbody>
+      </table>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now</div>
+        Run <code>.venv/bin/pytest tests/test_engine.py --junitxml=reports/junit.xml &amp;&amp; cat reports/junit.xml</code>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        Why can Jenkins' <strong>JUnit Plugin</strong> graph Python tests even though JUnit is a Java framework?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">Because <strong>JUnit XML</strong> became the universal industry standard report format—Jenkins just reads the XML tags regardless of language!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="slide" data-day="1" data-title="Live TDD: Red -> Green -> Refactor" data-notes="1:45–2:00 | Open tests/test_tdd_demo.py, uncomment streak_bonus tests, run pytest -> RED! Add streak_bonus() to coin_toss/engine.py (reference in activities/03-day1-unit-tests-tdd/tdd_solution_snippet.py) -> GREEN! Then break for 15 minutes.">
+      <div class="slide-meta"><span>Block 1.3 • Live TDD</span><span>Module 4: Test-Driven Development</span></div>
+      <h1>TDD: Red → Green → Refactor</h1>
+      <div class="flow-row">
+        <div class="flow-step" style="border-color:var(--red); color:#fecaca;">1. RED: Write failing test</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:var(--green); color:#bbf7d0;">2. GREEN: Minimal code to pass</div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:var(--accent); color:#bae6fd;">3. REFACTOR: Clean &amp; keep Green</div>
+      </div>
+      <div class="box">
+        <h2>Live Feature Spec: <code>streak_bonus(streak)</code></h2>
+        <ul>
+          <li><code>streak == 0</code> → <code>0</code> pts | <code>1..2</code> → <code>10</code> pts | <code>3..4</code> → <code>25</code> pts | <code>5+</code> → <code>50</code> pts</li>
+          <li><code>streak &lt; 0</code> → raises <code>ValueError</code></li>
+        </ul>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now</div>
+        1. Uncomment tests in <code>tests/test_tdd_demo.py</code> → run <code>pytest</code> (<strong>RED</strong>).<br/>
+        2. Implement <code>streak_bonus()</code> in <code>coin_toss/engine.py</code> → run <code>pytest</code> (<strong>GREEN</strong>).
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        Why write the test <em>before</em> writing the function? Doesn't that feel backwards?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">Writing the test first forces you to design a clean API, clarifies edge cases upfront, and proves your test can actually fail when the code is missing!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="slide" data-day="1" data-title="Activity 04: Mocking External APIs" data-notes="2:15–2:35 | Welcome back from break! Open coin_toss/audit.py and tests/test_mocking.py. Run pytest tests/test_mocking.py. Explain why we never hit real bank/audit APIs inside unit tests.">
+      <div class="slide-meta"><span>Block 1.4 • Activity 04</span><span>Modules 4 &amp; 5: Mocking &amp; Pyramid</span></div>
+      <h1>Mocking External APIs &amp; The Testing Pyramid</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Why Mock <code>FairnessAuditClient</code>?</h2>
+          <ul>
+            <li>Works <strong>offline</strong> (no Wi-Fi or real server needed)</li>
+            <li>Runs in <strong>1ms</strong> instead of 2,000ms</li>
+            <li>Simulates rare crashes like <code>TimeoutError</code> safely!</li>
+          </ul>
+          <pre>failing_client = Mock()
+failing_client.record_toss.side_effect = TimeoutError()
+# App fails open without crashing gameplay!</pre>
+        </div>
+        <div class="box">
+          <h2>The Testing Pyramid</h2>
+          <ul>
+            <li><strong>Top (Few):</strong> E2E HTTP Tests (<code>test_api_e2e.py</code>)</li>
+            <li><strong>Middle:</strong> Mock / Integration Tests (<code>test_mocking.py</code>)</li>
+            <li><strong>Base (Many):</strong> Fast Unit Tests (<code>test_engine.py</code>)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now</div>
+        Run <code>.venv/bin/pytest tests/test_mocking.py</code> and trace <code>Mock</code> + <code>side_effect</code> in <code>tests/test_mocking.py</code>.
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        If you want to test how your app behaves when an external payment API takes 30 seconds and times out, how would you test that without a Mock?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">You couldn't reliably! With <code>Mock(side_effect=TimeoutError)</code>, you simulate a production outage in 1 millisecond on every CI run.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-day="1" data-title="Game 2B: Code Coverage Hunter" data-notes="2:35–3:00 | Run ./activities/04-day1-mocking-coverage/run_coverage_demo.sh and open htmlcov/index.html. Comment out 1-2 edge-case tests temporarily, re-run, and let teams bid inputs to turn red lines green for +50 pts!">
+      <div class="slide-meta"><span>Block 1.4 • Activity 04</span><span>Modules 4 &amp; 5: Test Coverage</span></div>
+      <h1>Game 2B: Code Coverage Hunter (<code>htmlcov</code>)</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Line vs Branch Coverage</h2>
+          <ul>
+            <li><strong>Line Coverage:</strong> Did this line run at least once?</li>
+            <li><strong>Branch Coverage (<code>branch = true</code>):</strong> Did we test <em>both</em> the <code>if</code> and the <code>else</code> paths?</li>
+            <li>Our CI enforces <code>--cov-fail-under=80</code> (currently <strong>83.46%</strong>!).</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>Coverage Trap</h2>
+          <p><strong>100% coverage ≠ 0 bugs!</strong></p>
+          <p>If a test calls a function without meaningful <code>assert</code> checks, lines turn green—but bugs still hide.</p>
+        </div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now — Game 2B (+50 pts / line)</div>
+        Run <code>./activities/04-day1-mocking-coverage/run_coverage_demo.sh</code> → open <code>htmlcov/index.html</code>.<br/>
+        Name the exact test input that turns a red/yellow line green!
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        Look at <code>if b == 0: raise ZeroDivisionError</code>. If I only test <code>divide(10, 2)</code>, what is my line coverage vs branch coverage?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">Line <code>if b == 0:</code> ran, so partial branch coverage flags it yellow/red until you ALSO add a test for <code>divide(10, 0)</code>!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-day="1" data-title="Activity 05: E2E Tests & Day 1 Rapid Quiz" data-notes="3:00–3:15 | Run pytest tests/test_api_e2e.py, then run these 5 rapid quiz questions (+25 pts per correct team answer) using the Show Answer buttons!">
+      <div class="slide-meta"><span>Block 1.5 • Activity 05</span><span>Day 1 Recap Quiz</span></div>
+      <h1>E2E Tests &amp; Day 1 Rapid-Fire Quiz (+25 pts each!)</h1>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now</div>
+        Run live HTTP End-to-End tests: <code>.venv/bin/pytest tests/test_api_e2e.py</code>
+      </div>
+      <div class="question-box">
+        <div class="question-title">5 Quick Team Questions</div>
+        <ol>
+          <li>Why did unmocked <code>random.choice</code> break unit tests?</li>
+          <li>What are the 3 steps of TDD?</li>
+          <li>Name 2 code smells we found in <code>legacy.py</code>.</li>
+          <li>How do we simulate a network timeout in <code>unittest.mock</code>?</li>
+          <li>Does 100% line coverage guarantee zero bugs?</li>
+        </ol>
+        <button class="answer-btn" onclick="toggleAns(this)">Reveal All 5 Answers</button>
+        <div class="answer-text">
+          1) Non-deterministic <strong>flaky tests</strong> (fix: Dependency Injection / Mocking).<br/>
+          2) <strong>Red → Green → Refactor</strong>.<br/>
+          3) Global mutable state, tight coupling, <code>print()</code> side effects, magic numbers, missing validation.<br/>
+          4) <code>mock.method.side_effect = TimeoutError(...)</code>.<br/>
+          5) <strong>No!</strong> Coverage measures execution, not assertion strength or missing edge cases.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11 -->
+    <section class="slide" data-day="1" data-title="Overnight Team Lab Assignment" data-notes="3:15–3:30 | Form teams of 2-4. Walk through workshop-docs/team-lab-assignment.md and show how coin_toss/challenges/ prevents merge conflicts. Remind teams without local Python that they can use the GitHub browser editor directly!">
+      <div class="slide-meta"><span>Block 1.5 • Overnight Team Lab</span><span>Due Before Day 2 Session 2.4</span></div>
+      <h1>Overnight Team Lab: 5 Conflict-Free Feature Tracks</h1>
+      <p>Teams of <strong>2–4</strong>: claim a GitHub Issue, build 1 track in <code>coin_toss/challenges/&lt;file&gt;.py</code> + tests in <code>tests/test_&lt;file&gt;.py</code> (<strong>≥ 85% coverage</strong>), and open a Pull Request!</p>
+      <table>
+        <thead><tr><th>Track</th><th>File &amp; Function</th><th>Key Testing / DevOps Focus</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1</strong></td><td><code>challenges/series.py</code> → <code>play_best_of</code></td><td>Odd-rounds check + mocking <code>selector</code></td></tr>
+          <tr><td><strong>2</strong></td><td><code>challenges/weighted.py</code> → <code>weighted_toss</code></td><td>A/B biased odds <code>[0.0, 1.0]</code> + mocking</td></tr>
+          <tr><td><strong>3</strong></td><td><code>challenges/scoring.py</code> → <code>calculate_round_points</code></td><td><code>@pytest.mark.parametrize</code> streak tiers</td></tr>
+          <tr><td><strong>4</strong></td><td><code>challenges/analyzer.py</code> → <code>analyze_history</code></td><td>Empty list guard + ≥ 90% branch coverage</td></tr>
+          <tr><td><strong>5</strong></td><td><code>challenges/ranking.py</code> → <code>assign_player_rank</code></td><td>Minimum-5-games guard &amp; boundary tiers</td></tr>
+        </tbody>
+      </table>
+      <div class="links-bar">
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop" target="_blank">Clone: git clone https://github.com/palaniramkumar/devops-workshop.git</a>
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/issues/new/choose" target="_blank">Claim Team Issue on GitHub</a>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        Why did we give each team its own file under <code>coin_toss/challenges/</code> instead of everyone editing <code>engine.py</code>?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">To avoid <strong>merge conflicts</strong> when 5 teams open Pull Requests simultaneously—clean modular architecture enables parallel DevOps!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12 -->
+    <section class="slide" data-day="2" data-title="Day 2: What is DevOps & Architecture" data-notes="Day 2 0:00–0:15 | Start Day 2 with the Restaurant Kitchen analogy. Explain DevOps vs Software Architecture (syllabus Module 5): loose coupling from Day 1 is what makes fast CI/CD possible!">
+      <div class="slide-meta"><span>Day 2 • Block 2.1</span><span>Module 5: DevOps &amp; Architecture</span></div>
+      <h1>Welcome to Day 2: What is DevOps?</h1>
+      <div class="box">
+        <p><strong>Analogy — The Restaurant Kitchen:</strong> <strong>Dev (Chefs)</strong> invent dishes fast; <strong>Ops (Managers)</strong> keep customers safe. <strong>DevOps</strong> connects them with automated taste-tests &amp; conveyor belts!</p>
+      </div>
+      <div class="flow-row">
+        <div class="flow-step">1. Plan (Issues)</div><span class="flow-arrow">→</span>
+        <div class="flow-step">2. Code (Branch)</div><span class="flow-arrow">→</span>
+        <div class="flow-step">3. Lint &amp; Build</div><span class="flow-arrow">→</span>
+        <div class="flow-step">4. Test (JUnit + Cov)</div><span class="flow-arrow">→</span>
+        <div class="flow-step">5. Package (CD)</div><span class="flow-arrow">→</span>
+        <div class="flow-step">6. Monitor (<code>/health</code>)</div>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students (Module 5: DevOps vs Software Architecture)</div>
+        How did refactoring <code>legacy.py</code> into <code>engine.py</code>, <code>audit.py</code>, and <code>web.py</code> on Day 1 help our DevOps pipeline on Day 2?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">Modular, loosely coupled architecture lets CI test components independently in milliseconds—giving developers fast feedback and safe releases!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13 -->
+    <section class="slide" data-day="2" data-title="Activity 06: The Human CI/CD Pipeline Game" data-notes="0:15–0:35 | Bring 6 volunteers to the front with role cards from activities/06-day2-human-pipeline-game/printable_role_cards.md. Run Round 1 (direct to PROD -> crash!), then Round 2 with Cards A, B, C.">
+      <div class="slide-meta"><span>Block 2.1 • Activity 06</span><span>Game 3: Classroom Roleplay</span></div>
+      <h1>Game 3: The Human CI/CD Pipeline</h1>
+      <div class="flow-row">
+        <div class="flow-step">1. Dev</div><span class="flow-arrow">→</span>
+        <div class="flow-step">2. Git Branch</div><span class="flow-arrow">→</span>
+        <div class="flow-step">3. Linter (<code>ruff</code>)</div><span class="flow-arrow">→</span>
+        <div class="flow-step">4. JUnit Runner</div><span class="flow-arrow">→</span>
+        <div class="flow-step">5. Coverage ≥80%</div><span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:var(--green);">6. Jenkins PROD</div>
+      </div>
+      <table>
+        <thead><tr><th>Code Card</th><th>What's on the Card</th><th>Which Gate Stops It?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Card A</strong></td><td><code>import unused_os</code> + messy spacing</td><td><strong>Station 3 (Linter)</strong> — <em>Fail Fast!</em></td></tr>
+          <tr><td><strong>Card B</strong></td><td>Clean function, <strong>no test attached</strong></td><td><strong>Station 5 (Coverage Gate)</strong> — <em>Blocked &lt; 80%!</em></td></tr>
+          <tr><td><strong>Card C</strong></td><td>Clean code + passing unit test</td><td><strong>Station 6</strong> — <em>DEPLOYED TO PROD!</em></td></tr>
+        </tbody>
+      </table>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        Why did Station 3 reject Card A before it ever reached Station 4 (Testing)?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text"><strong>Fail Fast!</strong> Running fast 1-second lint checks first saves expensive test/build time on broken code.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14 -->
+    <section class="slide" data-day="2" data-title="SCM, Git Branching & Issue Tracking" data-notes="0:35–0:45 | Show GitHub Issues & explain why main is protected. Transition straight into opening/viewing the live buggy PR.">
+      <div class="slide-meta"><span>Block 2.1</span><span>Module 5: SCM &amp; Issue Tracking</span></div>
+      <h1>Source Code Management &amp; Issue Tracking</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Safe Team Git Workflow</h2>
+          <pre>git checkout -b team-a/my-feature
+# write code + tests
+git add .
+git commit -m "feat: add feature"
+git push -u origin team-a/my-feature
+# Open PR with: Closes #12</pre>
+        </div>
+        <div class="box">
+          <h2>Why Issue Tracking + PRs Matter</h2>
+          <ul>
+            <li>Every change traces back to a ticket (<code>#12</code>).</li>
+            <li><code>main</code> stays <strong>always deployable</strong>.</li>
+            <li>Pull Requests combine <strong>Human Review + CI Checks</strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="links-bar">
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/issues" target="_blank">GitHub Issues</a>
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/pulls" target="_blank">GitHub Pull Requests</a>
+        <a class="link-chip" href="https://git-scm.com/docs" target="_blank">Official Git Docs</a>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        What happens if 5 teammates all push directly to <code>main</code> without branches or Pull Requests?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">One broken commit breaks the build for all 5 teammates—and nobody knows which change is safe to deploy!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15 -->
+    <section class="slide" data-day="2" data-title="Activity 07: Live Bug -> Fix -> Push -> Merge" data-notes="0:45–1:25 | THIS IS THE BIG LIVE DEMO! 1) Open PR demo/live-bugfix-pr -> main on GitHub (Red X!). 2) Reproduce ZeroDivisionError locally. 3) Edit coin_toss/engine.py live (reference in activities/07-day2-live-bugfix-ci-merge/fix_reference.md). 4) Run pytest, git commit, git push. 5) Watch PR turn Green, then Merge into main! Break for 15 mins after.">
+      <div class="slide-meta"><span>Block 2.2 • Activity 07</span><span>Module 5: CI/CD Live Workflow</span></div>
+      <h1>Live Demo: Bug → Red CI → Fix → Push → Merge!</h1>
+      <div class="flow-row">
+        <div class="flow-step" style="border-color:var(--red);">1. Buggy PR (<code>demo/live-bugfix-pr</code>)</div><span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:var(--red);">2. Red CI ❌ (3 Failures)</div><span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:var(--gold);">3. Fix Live &amp; Push</div><span class="flow-arrow">→</span>
+        <div class="flow-step" style="border-color:var(--green);">4. Green CI ✅ &amp; Merge!</div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now (Live on Stage)</div>
+        1. Inspect the Red ❌ PR on <a href="https://github.com/palaniramkumar/devops-workshop/pulls" target="_blank">GitHub Pull Requests</a>.<br/>
+        2. Reproduce: <code>git checkout demo/live-bugfix-pr &amp;&amp; python3 -c "from coin_toss.engine import GameStats; print(GameStats().win_rate())"</code><br/>
+        3. Fix <code>win_rate()</code> live in <code>coin_toss/engine.py</code> → run <code>pytest</code> → <code>git commit &amp;&amp; git push</code> → <strong>Merge!</strong>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        Watch GitHub Actions when we run <code>git push</code> on the PR branch—do we have to manually delete and recreate the Pull Request?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text"><strong>No!</strong> Pushing a new commit to the same branch automatically re-triggers CI on the existing Pull Request until it turns Green!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16 -->
+    <section class="slide" data-day="2" data-title="Activity 08: Jenkins Server, Plugins & Filesystem" data-notes="1:40–2:30 | Open http://127.0.0.1:8080 (admin/admin). Show BOTH jobs: toss-the-coin (Green) and toss-the-coin-bugfix-demo (Red with 3 JUnit failures!). Tour Manage Jenkins -> Plugins, then run ./activities/08-day2-jenkins-filesystem/inspect_jenkins_home.sh in terminal.">
+      <div class="slide-meta"><span>Block 2.3 • Activity 08</span><span>Module 5: Jenkins &amp; Filesystem Layout</span></div>
+      <h1>Jenkins Build Server, Plugins &amp; <code>$JENKINS_HOME</code></h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Key Plugins Installed (71 Total)</h2>
+          <ul>
+            <li><code>git</code> (<code>5.11.0</code>) — Clones GitHub repo</li>
+            <li><code>workflow-aggregator</code> (<code>608...</code>) — Reads <code>Jenkinsfile</code></li>
+            <li><code>junit</code> (<code>1458...</code>) — Graphs <code>reports/junit.xml</code></li>
+            <li><code>htmlpublisher</code> (<code>429</code>) &amp; <code>ws-cleanup</code> (<code>0.49</code>)</li>
+          </ul>
+          <div class="links-bar">
+            <a class="link-chip" href="http://127.0.0.1:8080" target="_blank">Open Local Jenkins (:8080)</a>
+          </div>
+        </div>
+        <div class="box">
+          <h2><code>$JENKINS_HOME</code> (<code>~/.jenkins/</code>)</h2>
+          <pre>~/.jenkins/
+├── config.xml          # Global settings
+├── plugins/            # Installed .jpi plugins
+├── jobs/toss-the-coin/
+│   ├── config.xml      # Job definition
+│   └── builds/1/
+│       ├── junitResult.xml  # Parsed JUnit!
+│       └── archive/    # htmlcov + release zip
+└── workspace/toss-the-coin/  # Active Git clone</pre>
+        </div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">What We Are Doing Now</div>
+        Compare <code>toss-the-coin</code> (Green) vs <code>toss-the-coin-bugfix-demo</code> (Red) in Jenkins UI, then run:<br/>
+        <code>./activities/08-day2-jenkins-filesystem/inspect_jenkins_home.sh</code>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        In <code>$JENKINS_HOME</code>, what is the difference between <code>workspace/</code> and <code>jobs/&lt;name&gt;/builds/</code>?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text"><code>workspace/</code> is the active working copy where code is checked out and tested; <code>builds/</code> permanently stores logs, <code>junitResult.xml</code>, and archived artifacts per build number!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17 -->
+    <section class="slide" data-day="2" data-title="Continuous Integration vs Continuous Delivery" data-notes="2:30–2:40 | Show the packaged zip inside GitHub Actions artifacts or Jenkins build #1 archive (dist/toss-the-coin-1.zip).">
+      <div class="slide-meta"><span>Block 2.3 / 2.4</span><span>Module 5: CI vs CD</span></div>
+      <h1>Continuous Integration (CI) vs Continuous Delivery (CD)</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Continuous Integration (CI)</h2>
+          <ul>
+            <li>Triggered on every <code>push</code> and <code>pull_request</code></li>
+            <li>Runs <code>ruff check .</code> (Lint)</li>
+            <li>Runs <code>pytest</code> (JUnit XML) + <code>--cov-fail-under=80</code></li>
+            <li>Goal: <strong>Catch bugs within minutes</strong></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>Continuous Delivery (CD)</h2>
+          <ul>
+            <li>Triggered only when <code>main</code> passes all CI gates</li>
+            <li>Packages <code>toss-the-coin-release.zip</code></li>
+            <li>Uploads verified artifact ready for release</li>
+            <li>Goal: <strong>Software is always ship-ready</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        Why do we package the release artifact (<code>toss-the-coin-release.zip</code>) only on <code>main</code> and not on unmerged Pull Requests?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">Unmerged PRs are still under review/testing; only reviewed, green code on <code>main</code> should become a release candidate!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18 -->
+    <section class="slide" data-day="2" data-title="Activity 09: Team PR Showcase & Leaderboard" data-notes="2:40–3:05 | Open GitHub Pull Requests tab and review 3-4 student teams' overnight lab PRs live! Award Green on First Push (+100), Pipeline Rescuer (+75), Eagle-Eye Reviewer (+50) on scoreboard.html.">
+      <div class="slide-meta"><span>Block 2.4 • Activity 09</span><span>Game 4: Break vs Save the Build</span></div>
+      <h1>Game 4: Team Lab PR Showcase &amp; Peer Review</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Live PR Peer Review Checklist</h2>
+          <ul>
+            <li>Lives cleanly in <code>coin_toss/challenges/</code>?</li>
+            <li>Invalid inputs raise <code>ValueError</code>?</li>
+            <li>Tests are deterministic (mocked randomness)?</li>
+            <li><code>ruff</code> + <code>pytest</code> + <code>≥ 80%</code> coverage passed?</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>Leaderboard Badges</h2>
+          <ul>
+            <li><strong>+100 pts:</strong> Green on First Push</li>
+            <li><strong>+75 pts:</strong> Pipeline Rescuer (fixed Red PR)</li>
+            <li><strong>+50 pts:</strong> Eagle-Eye Reviewer (caught bug in peer PR)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="links-bar">
+        <a class="link-chip" href="https://github.com/palaniramkumar/devops-workshop/pulls" target="_blank">Review Team PRs on GitHub</a>
+        <a class="link-chip" href="scoreboard.html" target="_blank">Open Live Team Scoreboard</a>
+      </div>
+      <div class="question-box">
+        <div class="question-title">Question to Students</div>
+        When a teammate opens a PR and CI is Green, why do we STILL do human Peer Review before merging?
+        <button class="answer-btn" onclick="toggleAns(this)">Show Answer</button>
+        <div class="answer-text">CI checks syntax and tests, while humans verify readability, design intent, naming, and whether the tests actually cover the right requirements!</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 19 -->
+    <section class="slide" data-day="2" data-title="Day 2 Rapid-Fire Exam Quiz" data-notes="3:05–3:12 | Run these 5 final questions (+25 pts each), crown the winning team on scoreboard.html, and move to the wrap-up slide.">
+      <div class="slide-meta"><span>Block 2.4 • Final Quiz</span><span>26MCPC504 Exam Prep</span></div>
+      <h1>Day 2 Rapid-Fire Exam Quiz (+25 pts each!)</h1>
+      <div class="question-box">
+        <div class="question-title">5 Final Questions</div>
+        <ol>
+          <li>Why shouldn't developers push untested code straight to <code>main</code>?</li>
+          <li>What report format does <code>pytest --junitxml</code> produce for Jenkins?</li>
+          <li>What is the difference between <code>workspace/</code> and <code>builds/</code> in <code>$JENKINS_HOME</code>?</li>
+          <li>Which test layer should you have the MOST of in the Testing Pyramid, and why?</li>
+          <li>What is the difference between CI and CD?</li>
+        </ol>
+        <button class="answer-btn" onclick="toggleAns(this)">Reveal All 5 Answers</button>
+        <div class="answer-text">
+          1) Direct pushes bypass peer review and CI gates, risking broken builds for everyone.<br/>
+          2) <strong>JUnit XML</strong> (parsed by Jenkins' JUnit Plugin).<br/>
+          3) <code>workspace/</code> holds active checked-out code; <code>builds/</code> stores historical logs, <code>junitResult.xml</code>, and archived artifacts.<br/>
+          4) <strong>Unit Tests</strong> — fast (milliseconds), isolated, cheap to maintain.<br/>
+          5) <strong>CI</strong> automates build/lint/test on every commit; <strong>CD</strong> packages verified builds ready for release.
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 20 -->
+    <section class="slide" data-day="2" data-title="Wrap-Up & Syllabus Resource Links" data-notes="3:12–3:15 | Thank students and faculty! Remind them to star/fork the repo and revise using student-cheatsheet.md before exams. Remember to run 'brew services stop jenkins-lts' after packing up.">
+      <div class="slide-meta"><span>Wrap-Up</span><span>Course 26MCPC504 References</span></div>
+      <h1>Thank You! Keep Building &amp; Automating</h1>
+      <div class="grid-2">
+        <div class="box">
+          <h2>Workshop Links</h2>
+          <ul>
+            <li><a href="https://github.com/palaniramkumar/devops-workshop" target="_blank">GitHub Repo (palaniramkumar/devops-workshop)</a></li>
+            <li><a href="https://github.com/palaniramkumar/devops-workshop/blob/main/workshop-docs/student-cheatsheet.md" target="_blank">Student 1-Page Cheat Sheet</a></li>
+            <li><a href="https://github.com/palaniramkumar/devops-workshop/blob/main/workshop-docs/team-lab-assignment.md" target="_blank">Team Lab Workbook (5 Tracks)</a></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h2>Syllabus References (<code>26MCPC504</code>)</h2>
+          <ul>
+            <li><a href="https://www.computer.org/education/bodies-of-knowledge/software-engineering" target="_blank">SWEBOK (IEEE Computer Society)</a></li>
+            <li><a href="https://roadmap.sh/devops" target="_blank">DevOps Roadmap (roadmap.sh/devops)</a></li>
+            <li><a href="https://git-scm.com/docs" target="_blank">Official Git Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="activity-box">
+        <div class="activity-title">One Final Takeaway</div>
+        Good code is <strong>clean enough to change</strong>, <strong>tested enough to trust</strong>, and <strong>automated enough to ship safely</strong>!
+      </div>
+    </section>
+  </main>
+
+  <aside id="notesDrawer" class="notes-drawer">
+    <div class="notes-label">Presenter Notes (Press N to Hide/Show)</div>
+    <div id="notesBody" class="notes-body"></div>
+  </aside>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const select = document.getElementById("slideSelect");
+    const counter = document.getElementById("slideCounter");
+    const dayBadge = document.getElementById("dayBadge");
+    const progressBar = document.getElementById("progressBar");
+    const notesDrawer = document.getElementById("notesDrawer");
+    const notesBody = document.getElementById("notesBody");
+    const notesBtn = document.getElementById("notesBtn");
+    let current = 0;
+
+    slides.forEach((s, i) => {
+      const opt = document.createElement("option");
+      opt.value = i;
+      opt.textContent = `${i + 1}. ${s.dataset.title}`;
+      select.appendChild(opt);
+    });
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((s, i) => s.classList.toggle("active", i === current));
+      const active = slides[current];
+      select.value = current;
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      const isDay2 = active.dataset.day === "2";
+      dayBadge.textContent = isDay2 ? "Day 2" : "Day 1";
+      dayBadge.classList.toggle("day2", isDay2);
+      progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+      notesBody.textContent = active.dataset.notes || "No presenter notes for this slide.";
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+    function toggleNotes() {
+      const open = notesDrawer.classList.toggle("open");
+      notesBtn.classList.toggle("active", open);
+    }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+    function toggleAns(btn) {
+      const ans = btn.nextElementSibling;
+      const shown = ans.classList.toggle("shown");
+      btn.textContent = shown ? "Hide Answer" : "Show Answer";
+    }
+
+    select.addEventListener("change", (e) => showSlide(Number(e.target.value)));
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "SELECT") return;
+      if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); nextSlide(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); prevSlide(); }
+      if (e.key.toLowerCase() === "n") toggleNotes();
+      if (e.key.toLowerCase() === "f") toggleFullscreen();
+    });
+
+    showSlide(0);
+  </script>
+</body>
+</html>

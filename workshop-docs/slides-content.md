@@ -1,178 +1,189 @@
-# Workshop Slides & Teaching Content (`26MCPC504`)
+# 2-Day Workshop Slide Deck & Presenter Guide (`26MCPC504`)
 
-Use this deck as your visual talking points & board/projector reference. Every technical term is paired with a **real-world analogy** for students with zero DevOps background.
-
----
-
-## Slide 1: Welcome — Why Are We Here?
-**The Nightmare Scenario:**
-> *"Prof, my project works perfectly on MY laptop! Why did it crash during the viva on YOUR laptop?!"*
-
-- **Software Engineering** isn't just writing code that runs once—it's writing code that is:
-  1. **Readable & Clean** (others can change it without breaking it)
-  2. **Automatically Verified** (computers test it faster and more reliably than humans)
-  3. **Automatically Delivered** (anyone can run or deploy it with confidence)
-
-**Our App for the Next 2 Days:** **Toss the Coin** — simple enough to understand in 5 seconds, rich enough to learn every Modern SE & DevOps concept!
+> **Tip:** Open [slides.html](slides.html) in Chrome/Safari for the full-screen interactive projector deck (press `←`/`→` to navigate, `N` to show/hide **Presenter Notes**, `F` for fullscreen), and [scoreboard.html](scoreboard.html) in a second tab for live team scoring!
 
 ---
 
-## Slide 2: From Agile User Story to MVP (Module 1 Bridge)
-- **User Story:** *"As a player, I want to predict Heads or Tails, see my win streak, and check my win percentage so I can compete with friends."*
-- **MVP (Minimum Viable Product):**
-  - Web UI + JSON API (`/api/toss`, `/api/stats`, `/health`)
-  - Core logic (`HEADS` / `TAILS`, win streak, batch toss)
-- **A/B Testing Tie-In:** Want to test whether a "Best of 3" mode or "Streak Bonus" increases engagement? Clean modular design lets us ship Feature A vs Feature B safely behind tests!
+## Essential Workshop Links (Keep Open in Browser Tabs)
+- **GitHub Repository:** https://github.com/palaniramkumar/devops-workshop
+- **GitHub Issues:** https://github.com/palaniramkumar/devops-workshop/issues
+- **GitHub Actions (CI/CD):** https://github.com/palaniramkumar/devops-workshop/actions
+- **GitHub Pull Requests:** https://github.com/palaniramkumar/devops-workshop/pulls
+- **Local Coin Toss Web App:** http://127.0.0.1:8000 (`python3 -m coin_toss.web` or `DEMO_BUGS=1 python3 -m coin_toss.web`)
+- **Local Jenkins Server:** http://127.0.0.1:8080 (`admin` / `admin`)
+- **Syllabus Links (`26MCPC504`):**
+  - SWEBOK: https://www.computer.org/education/bodies-of-knowledge/software-engineering
+  - DevOps Roadmap: https://roadmap.sh/devops
+  - Official Git Docs: https://git-scm.com/docs
 
 ---
 
-## Slide 3: Manual Testing vs Automated Testing (Module 5)
-**Analogy:** *Tasting soup with a spoon vs having a food-safety lab test every batch automatically.*
-
-| Manual Testing (Game 1) | Automated Testing (`pytest` / `JUnit`) |
-| :--- | :--- |
-| Slow (minutes per click) | Instant (milliseconds per run) |
-| Humans miss edge cases (`0`, `-1`, `"heads"`) | Tests every edge case every single time |
-| Must be repeated after *every* edit | Runs automatically on every `git push` |
+## Slide 1: Welcome & Workshop Links
+- **Day 1:** User Story → Toss the Coin App → Bug Bounty → Code Smells & Refactoring → Unit Tests, JUnit ↔ `pytest`, TDD → Mocking & Coverage.
+- **Day 2:** Human CI/CD Pipeline Game → Git Branches & Issues → Live Bug → Red CI → Fix → Push → Merge → Jenkins & `$JENKINS_HOME` → Team PR Showcase.
+- **Question to Students:** *"Has your code ever worked perfectly on your laptop and crashed on your friend's or professor's laptop during viva?"*
+  - **Answer:** That gap ("works on my machine" vs "works everywhere automatically") is why Automated Testing & DevOps exist.
+> **Presenter Notes (0:00–0:05):** Welcome students warmly! Ask who has heard "DevOps" or "CI/CD" before (expect few hands). Keep the GitHub URL visible so students can bookmark it, and keep `scoreboard.html` open in another tab.
 
 ---
 
-## Slide 4: Code Smells & Refactoring (Module 4)
-**What is a Code Smell?** A warning sign in code—not necessarily a syntax error, but something that makes code fragile or untestable.
-
-Look at `coin_toss/legacy.py` vs `coin_toss/engine.py`:
-- **Smell 1 — Global Mutable State (`TOTAL`, `STREAK`):** Test #1 affects Test #2!
-- **Smell 2 — Tight Coupling (`random.randint` inside logic):** Impossible to predict outcome in a test!
-- **Smell 3 — Mixed Concerns (`print()` inside calculation):** Hard to reuse in a Web API.
-- **Smell 4 — Magic Numbers (`0`, `1`, `10`, `50`) & Long Conditional Chains.**
-
-**Refactoring Rule:** Improve internal structure **without changing external behavior**—and keep tests green at every step!
+## Slide 2: Agile User Story, MVP & Toss the Coin App *(Modules 1 & 3)*
+- **User Story:** *"As a player, I want to predict Heads or Tails, track my win streak, and see my win percentage so I can compete with friends."*
+- **MVP:** Web UI + JSON REST API (`/api/toss`, `/api/stats`, `/health`), single flip & batch flip (`Flip N Times`), plus A/B testing readiness.
+- **Data Model (`GameStats`):** `total`, `heads`, `tails`, `predictions`, `wins`, `current_streak`, `best_streak`, `win_rate`.
+- **Question to Students:** *"Look at `win_rate = wins / predictions`: what happens if `predictions == 0` when a brand-new user opens the app?"*
+  - **Answer:** `0 / 0` raises `ZeroDivisionError` unless guarded!
+> **Presenter Notes (0:05–0:15):** Tie Module 1 (User Stories, MVP, A/B Testing) to our simple app. Explain why we start small instead of building an overly complex app.
 
 ---
 
-## Slide 5: How Do You Unit Test Randomness?! (Testability & Dependency Injection)
-**Poll for Class:** *"If `toss()` flips a real random coin, what happens when our unit test asserts `assert tosser.toss() == 'HEADS'`?"*
-- Answer: **It passes 50% of the time and fails 50% of the time!** That's called a **Flaky Test** (the #1 enemy of DevOps).
-- **The Fix (Dependency Injection):**
-  Instead of `CoinTosser` calling `random.choice` secretly inside, allow injecting a `selector`:
-  - In **Production**: `CoinTosser()` uses `random.choice` (truly random).
-  - In **Unit Tests**: `CoinTosser(selector=lambda _: "HEADS")` (100% deterministic!).
+## Slide 3: Activity 01 — Game 1: Rigged Coin Bug Bounty *(Module 5)*
+- **What We Are Doing Now:** Launch `./activities/01-day1-bug-bounty/run_buggy_app.sh` (`DEMO_BUGS=1`) and open http://127.0.0.1:8000 (`v0.1-beta (Untested!)`). Teams get 3 minutes to break it (**+100 pts per bug**).
+- **3 Planted Bugs:**
+  1. Lowercase `heads` in Custom Guess → HTTP 400 crash
+  2. Win once, lose once → Streak stays `1` instead of `0`
+  3. Batch Count `0` → HTTP 500 `ZeroDivisionError`
+- **Question to Students:** *"50 people just spent 3 minutes finding 3 bugs manually. Should we repeat those manual clicks after every 1-line edit tomorrow?"*
+  - **Answer:** No—manual regression doesn't scale! `pytest tests/test_api_e2e.py` checks all 3 rules in `< 0.5s`.
+> **Presenter Notes (0:15–0:30):** Point out the red `v0.1-beta (Untested!)` badge, award points live on `scoreboard.html`, then stop the server and run `pytest tests/test_api_e2e.py` to contrast manual vs automated speed.
 
 ---
 
-## Slide 6: JUnit vs `pytest` — Exam Translation Cheat Sheet (`26MCPC504`)
-Because our workshop uses **Python** for fast beginner demos while your syllabus names **JUnit** (Java), here is how they map 1-to-1:
-
-| Concept | Python (`pytest` + `unittest.mock` + `coverage`) | Java (`JUnit 5` + `Mockito` + `JaCoCo`) |
-| :--- | :--- | :--- |
-| **Test Method** | `def test_addition():` | `@Test void testAddition() {}` |
-| **Assertion** | `assert result == "HEADS"` | `assertEquals("HEADS", result);` |
-| **Exception Test** | `with pytest.raises(ValueError):` | `assertThrows(IllegalArgumentException.class, ...);` |
-| **Parameterized Test** | `@pytest.mark.parametrize(...)` | `@ParameterizedTest @CsvSource(...)` |
-| **Mock Object** | `mock_client = Mock()` | `AuditClient mockClient = Mockito.mock(AuditClient.class);` |
-| **Stub Return Value** | `mock.record.return_value = {...}` | `when(mock.record(...)).thenReturn(...);` |
-| **Verify Call** | `mock.record.assert_called_once_with(...)` | `verify(mock, times(1)).record(...);` |
-| **Code Coverage** | `pytest --cov=coin_toss` (`coverage.py`) | JaCoCo (`mvn test jacoco:report`) |
-| **CI Report Format** | **`--junitxml=reports/junit.xml`** | **`target/surefire-reports/*.xml` (JUnit XML)** |
-
-> **Key Takeaway:** **JUnit XML** is the universal language that Jenkins and GitHub Actions read—regardless of whether your app is Java, Python, or JavaScript!
+## Slide 4: Activity 02 — Code Smells & Refactoring *(Module 4)*
+- **What We Are Doing Now (Game 2A: Code Smell Bingo):** Project `coin_toss/legacy.py` for 60s (**+25 pts per smell**), then run `python3 activities/02-day1-code-smells-refactoring/demo_legacy_smells.py` and compare with `coin_toss/engine.py`.
+- **Smells Fixed:** Global mutable state → `GameStats`, hardcoded `random.randint` → injectable `selector`, `print()` → pure `dict` returns, duplicated branches → `normalize_choice()`, silent `"banana"` failure → `ValueError`.
+- **Question to Students:** *"What is the golden rule of Refactoring—does refactoring add new features?"*
+  - **Answer:** No! Refactoring improves internal structure without changing external behavior.
+> **Presenter Notes (0:30–1:10):** Emphasize that `legacy.py` is hard to test *because* randomness and global state are glued together—clean architecture comes before easy testing.
 
 ---
 
-## Slide 7: TDD — Red, Green, Refactor (Module 4)
-1. **RED:** Write a failing test for a feature that doesn't exist yet (`streak_bonus(3) == 25`).
-2. **GREEN:** Write the simplest code to make the test pass.
-3. **REFACTOR:** Clean up edge cases (negative streak validation, readable naming) while keeping tests green!
+## Slide 5: Activity 03 — Unit Testing & Flaky Randomness *(Modules 4 & 5)*
+- **What We Are Doing Now:** Run `python3 activities/03-day1-unit-tests-tdd/demo_flaky_test.py`, then inspect `tests/test_engine.py`.
+- **Flaky Test vs Dependency Injection:** Unmocked `random.choice` passes/fails randomly; injecting `CoinTosser(selector=lambda _: "HEADS")` makes tests 100% deterministic.
+- **Question to Students:** *"If a CI pipeline fails randomly 1 out of 5 runs due to an unmocked random test, what will developers eventually do?"*
+  - **Answer:** They ignore red builds ("just the flaky test again!") and real bugs slip into production.
+> **Presenter Notes (1:10–1:30):** Students watch `demo_flaky_test.py` print alternating PASS/FAIL runs—this visual makes Dependency Injection click immediately.
 
 ---
 
-## Slide 8: Mocking & The Testing Pyramid (Modules 4 & 5)
-**Analogy:** *Crash-testing a car airbag with a crash dummy (Mock) instead of hiring real passengers or crashing into real storefronts!*
-
-```mermaid
-flowchart TB
-    E2E["End-to-End / HTTP Tests (Few, Slower) - test_api_e2e.py"]
-    INT["Integration / Mock Boundary Tests - test_mocking.py"]
-    UNIT["Unit Tests (Many, Milliseconds) - test_engine.py"]
-    UNIT --- INT --- E2E
-```
-
-- **Why Mock `FairnessAuditClient`?**
-  1. No internet needed in tests.
-  2. Runs in 1 millisecond instead of 2 seconds.
-  3. Lets us simulate rare failures like `TimeoutError` safely!
+## Slide 6: Exam Bridge — `pytest` ↔ Java `JUnit 5` & JUnit XML *(Module 5)*
+- **What We Are Doing Now:** Run `.venv/bin/pytest tests/test_engine.py --junitxml=reports/junit.xml && cat reports/junit.xml`.
+- **1-to-1 Translation:** `def test_*()` ↔ `@Test`, `assert` ↔ `assertEquals`, `pytest.raises` ↔ `assertThrows`, `@pytest.mark.parametrize` ↔ `@ParameterizedTest`, `Mock()` ↔ `Mockito.mock()`, `--junitxml` ↔ Surefire XML.
+- **Question to Students:** *"Why can Jenkins' JUnit Plugin graph Python tests even though JUnit is a Java framework?"*
+  - **Answer:** JUnit XML became the universal test-report standard across languages!
+> **Presenter Notes (1:30–1:45):** Highlight that this table maps directly to `26MCPC504` Module 5 exam questions on JUnit, Mocking, and Coverage.
 
 ---
 
-## Slide 9: Code Coverage — Beyond "My Code Runs" (Modules 4 & 5)
-- **Line Coverage:** Did each line execute at least once?
-- **Branch Coverage (`--cov` with `branch = true`):** Did we test BOTH the `if` AND the `else` paths?
-- **Warning:** 100% coverage does *not* guarantee zero bugs if your assertions are weak—coverage tells you **where you forgot to test**, not whether your tests are smart!
+## Slide 7: Live TDD — Red → Green → Refactor *(Module 4)*
+- **What We Are Doing Now:** Uncomment `streak_bonus` tests in `tests/test_tdd_demo.py` → run `pytest` (**RED**) → add `streak_bonus()` in `coin_toss/engine.py` (backup in `activities/03-day1-unit-tests-tdd/tdd_solution_snippet.py`) → run `pytest` (**GREEN**).
+- **Question to Students:** *"Why write the test BEFORE writing the function? Doesn't that feel backwards?"*
+  - **Answer:** Writing the test first forces a clean API, catches edge cases early, and proves the test fails when the feature is missing.
+> **Presenter Notes (1:45–2:00):** Keep the implementation short and clean, then take a 15-minute break after turning TDD Green.
 
 ---
 
-## Slide 10: What is DevOps? (Module 5)
-**Analogy:** *A Restaurant Kitchen:*
-- **Dev (Chefs)** want to invent new dishes fast (new features).
-- **Ops (Waiters & Kitchen Managers)** want zero food poisoning and fast, reliable service (stability).
-- **DevOps** = Chefs and Kitchen Managers working together with **automated taste-tests & conveyor belts**!
-
-```mermaid
-flowchart LR
-    Plan["1. Plan (GitHub Issues)"] --> Code["2. Code (Git Branch)"]
-    Code --> Build["3. Build & Lint"]
-    Build --> Test["4. Automated Tests (JUnit + Coverage)"]
-    Test --> Release["5. Release Package"]
-    Release --> Deploy["6. Deploy / Continuous Delivery"]
-    Deploy --> Monitor["7. Monitor (/health)"]
-    Monitor --> Plan
-```
-
-**DevOps vs Software Architecture (Module 5):**
-Why did refactoring `legacy.py` into `engine.py`, `audit.py`, and `web.py` help DevOps?
-- Loose coupling = fast isolated unit tests = fast CI pipelines = safer Continuous Delivery!
+## Slide 8: Activity 04 — Mocking External APIs & Testing Pyramid *(Modules 4 & 5)*
+- **What We Are Doing Now:** Run `.venv/bin/pytest tests/test_mocking.py` and trace `Mock` + `side_effect = TimeoutError(...)`.
+- **Testing Pyramid:** Many fast Unit tests (`test_engine.py`) → Mock/Integration tests (`test_mocking.py`) → Few E2E HTTP tests (`test_api_e2e.py`).
+- **Question to Students:** *"How can you reliably test how your app handles a 30-second external payment API timeout without a Mock?"*
+  - **Answer:** You can't! `Mock(side_effect=TimeoutError)` tests production outages in 1ms.
+> **Presenter Notes (2:15–2:35):** Welcome students back from break; use the crash-test dummy analogy for Mocks.
 
 ---
 
-## Slide 11: Source Code Management & Issue Tracking (Module 5)
-- **Issue Tracking System (GitHub Issues):** Every bug or feature starts with a ticket (`#12 Add streak bonus`).
-- **Git Branching Rule:** Never push untested code straight to `main`!
-  1. Create branch: `git checkout -b team-alpha/streak-bonus`
-  2. Write code + tests & commit
-  3. Open **Pull Request (PR)** referencing `Closes #12`
-  4. **CI Gate** runs automatically before anyone merges!
+## Slide 9: Game 2B — Code Coverage Hunter *(Modules 4 & 5)*
+- **What We Are Doing Now:** Run `./activities/04-day1-mocking-coverage/run_coverage_demo.sh` and open `htmlcov/index.html`. Award **+50 pts** per uncovered line students turn green!
+- **Concepts:** Line coverage vs Branch coverage (`branch = true`), CI threshold `--cov-fail-under=80` (currently `83.46%`), and why `100% coverage ≠ 0 bugs`.
+- **Question to Students:** *"For `if b == 0: raise ZeroDivisionError`, if I only test `divide(10, 2)`, what does branch coverage show?"*
+  - **Answer:** Partial branch (yellow/red) until you also test `divide(10, 0)`!
+> **Presenter Notes (2:35–3:00):** Temporarily comment out 1–2 edge-case tests in `test_engine.py`, re-run coverage, let teams call out inputs, then uncomment!
 
 ---
 
-## Slide 12: Jenkins Build Server, Plugins & Filesystem Layout (Module 5)
-**What is Jenkins?** An open-source automation server that watches your Git repo and executes your `Jenkinsfile` pipeline step-by-step.
-
-- **Key Jenkins Plugins:**
-  - **Git Plugin:** Clones your repository on every change.
-  - **Pipeline Plugin:** Reads `Jenkinsfile` (`stages`, `steps`, `post`).
-  - **JUnit Plugin:** Parses `reports/junit.xml` to plot Pass/Fail trend graphs!
-  - **HTML Publisher / Archive Artifacts:** Saves `htmlcov/` and release `.zip` files per build.
-
-- **Jenkins Filesystem Layout (`$JENKINS_HOME`):**
-```text
-$JENKINS_HOME/
-├── config.xml                 # Global Jenkins configuration
-├── plugins/                   # Installed .jpi plugin binaries
-├── jobs/
-│   └── toss-the-coin/
-│       ├── config.xml         # Job definition / Pipeline settings
-│       └── builds/
-│           └── 1/
-│               ├── log        # Full console output of Build #1
-│               ├── build.xml  # Metadata & pass/fail status
-│               ├── junitResult.xml  # Parsed JUnit test report!
-│               └── archive/   # Saved HTML coverage & release zip
-└── workspace/
-    └── toss-the-coin/         # Checked-out Git working directory
-```
+## Slide 10: Activity 05 — E2E Tests & Day 1 Rapid-Fire Quiz
+- **What We Are Doing Now:** Run `.venv/bin/pytest tests/test_api_e2e.py`, then run the 5 Day-1 quiz questions (**+25 pts each**).
+- **5 Questions:** (1) Why unmocked `random` causes flaky tests, (2) 3 steps of TDD, (3) 2 smells in `legacy.py`, (4) Simulating timeout with `unittest.mock`, (5) Does 100% coverage guarantee 0 bugs?
+> **Presenter Notes (3:00–3:15):** Use `slides.html` `[Reveal All 5 Answers]` after teams answer, and update `scoreboard.html`.
 
 ---
 
-## Slide 13: Continuous Integration vs Continuous Delivery
-- **Continuous Integration (CI):** Every developer commits frequently; automated build + lint + JUnit + coverage run on every PR.
-- **Continuous Delivery (CD):** Every green build on `main` automatically produces a deployable, tested release artifact (`toss-the-coin-release.zip`), ready to ship at the click of a button!
+## Slide 11: Overnight Team Lab Assignment *(Due Before Day 2 Session 2.4)*
+- **What We Are Doing Now:** Form teams of 2–4, walk through `workshop-docs/team-lab-assignment.md`, and show `coin_toss/challenges/` (5 conflict-free tracks: `series.py`, `weighted.py`, `scoring.py`, `analyzer.py`, `ranking.py`).
+- **Links:** Clone `https://github.com/palaniramkumar/devops-workshop.git` | Claim Issue at `https://github.com/palaniramkumar/devops-workshop/issues/new/choose`
+- **Question to Students:** *"Why did we put each team in its own file under `coin_toss/challenges/` instead of everyone editing `engine.py`?"*
+  - **Answer:** To avoid merge conflicts when 5 teams open PRs simultaneously!
+> **Presenter Notes (3:15–3:30):** Remind students without local Python/Git that Option B (GitHub browser editor) lets them submit a real PR and run GitHub Actions in the cloud!
+
+---
+
+## Slide 12: Day 2 Kickoff — What is DevOps & Architecture? *(Module 5)*
+- **Analogy:** Restaurant Kitchen — Dev (Chefs) + Ops (Managers) connected by automated taste-tests & conveyor belts.
+- **DevOps Loop:** Plan (Issues) → Code (Branch) → Lint & Build → Test (JUnit + Coverage) → Package (CD) → Monitor (`/health`).
+- **Question to Students:** *"How did refactoring `legacy.py` into modular files on Day 1 help our DevOps pipeline on Day 2?"*
+  - **Answer:** Loose coupling enables fast isolated unit tests, quick CI feedback, and safe releases.
+> **Presenter Notes (Day 2 0:00–0:15):** Directly covers syllabus topic *DevOps Vs Software Architecture*.
+
+---
+
+## Slide 13: Activity 06 — Game 3: The Human CI/CD Pipeline *(Module 5)*
+- **What We Are Doing Now:** 6 volunteers hold role cards (`activities/06-day2-human-pipeline-game/printable_role_cards.md`): Dev → Git → Linter → JUnit Runner → Coverage Gate → Jenkins PROD. Process Cards A (lint fail), B (coverage fail), and C (deployed!).
+- **Question to Students:** *"Why did Station 3 (Linter) reject Card A before it ever reached Station 4 (Testing)?"*
+  - **Answer:** **Fail Fast!** Cheap fast checks first save pipeline time.
+> **Presenter Notes (0:15–0:35):** Always run Round 1 ("no DevOps — hand buggy note straight to PROD") first for laughs before Round 2!
+
+---
+
+## Slide 14: Source Code Management & Issue Tracking *(Module 5)*
+- **Links:** Issues (`https://github.com/palaniramkumar/devops-workshop/issues`), PRs (`.../pulls`), Git Docs (`https://git-scm.com/docs`).
+- **Question to Students:** *"What happens if 5 teammates all push directly to `main` without branches or PRs?"*
+  - **Answer:** One broken commit breaks everyone's build and puts unverified code on `main`.
+> **Presenter Notes (0:35–0:45):** Show `.github/ISSUE_TEMPLATE/team-lab-task.md` on GitHub and explain `Closes #<issue>`.
+
+---
+
+## Slide 15: Activity 07 — Live Bug → Red CI → Fix → Push → Merge! *(Module 5)*
+- **What We Are Doing Now:** Open PR `demo/live-bugfix-pr` → `main` on GitHub (Red ❌), reproduce `ZeroDivisionError` locally, fix `win_rate()` live in `coin_toss/engine.py` (`activities/07-day2-live-bugfix-ci-merge/fix_reference.md`), run `pytest`, `git commit && git push`, watch PR turn Green ✅, and Merge!
+- **Question to Students:** *"When we push our fix commit, do we need to close and reopen a new Pull Request?"*
+  - **Answer:** No—pushing to the same branch automatically re-triggers CI on the existing PR!
+> **Presenter Notes (0:45–1:25):** Highlight the GitHub Actions JUnit Summary table on the PR page, then break for 15 minutes after merging.
+
+---
+
+## Slide 16: Activity 08 — Jenkins Server, Plugins & `$JENKINS_HOME` *(Module 5)*
+- **What We Are Doing Now:** Open http://127.0.0.1:8080 (`admin` / `admin`), compare `toss-the-coin` (Green) vs `toss-the-coin-bugfix-demo` (Red with 3 JUnit failures!), inspect installed plugins (71 total), and run `./activities/08-day2-jenkins-filesystem/inspect_jenkins_home.sh`.
+- **Question to Students:** *"In `$JENKINS_HOME`, what is the difference between `workspace/` and `jobs/<name>/builds/`?"*
+  - **Answer:** `workspace/` holds active checked-out code; `builds/` stores historical logs, `junitResult.xml`, and archived artifacts.
+> **Presenter Notes (1:40–2:30):** Point out `junitResult.xml` inside `builds/1/`—students connect textbook diagrams to live files on disk.
+
+---
+
+## Slide 17: Continuous Integration (CI) vs Continuous Delivery (CD) *(Module 5)*
+- **CI:** Every commit/PR runs lint + JUnit + 80% coverage gate.
+- **CD:** Passing `main` builds package `toss-the-coin-release.zip` automatically.
+- **Question to Students:** *"Why package the release zip only on `main` and not on unmerged Pull Requests?"*
+  - **Answer:** Only reviewed, green code on `main` should become a release artifact.
+> **Presenter Notes (2:30–2:40):** Show the downloadable zip in GitHub Actions or Jenkins Build `#1` archive.
+
+---
+
+## Slide 18: Activity 09 — Game 4: Team PR Showcase & Leaderboard
+- **What We Are Doing Now:** Review 3–4 team PRs on GitHub (`.../pulls`) using the Peer Review Checklist; award badges on `scoreboard.html` (+100 Green on First Push, +75 Pipeline Rescuer, +50 Eagle-Eye Reviewer); merge green PRs!
+- **Question to Students:** *"If CI is already Green on a teammate's PR, why do we still do human Peer Review?"*
+  - **Answer:** CI verifies syntax and existing tests; humans verify clarity, design, and whether tests match requirements.
+> **Presenter Notes (2:40–3:05):** Keep reviews encouraging; if a team's PR is Red, debug the CI log together and award Pipeline Rescuer points when fixed!
+
+---
+
+## Slide 19: Day 2 Rapid-Fire Exam Quiz (`26MCPC504`)
+- **5 Questions (+25 pts each):** (1) Why protect `main`? (2) Report format for Jenkins (`JUnit XML`), (3) `workspace/` vs `builds/`, (4) Largest layer in Testing Pyramid (`Unit Tests`), (5) Difference between CI and CD.
+> **Presenter Notes (3:05–3:12):** Reveal answers on `slides.html` and crown the winning team on `scoreboard.html`!
+
+---
+
+## Slide 20: Wrap-Up & Syllabus References (`26MCPC504`)
+- **Repo:** https://github.com/palaniramkumar/devops-workshop
+- **Cheat Sheet:** [student-cheatsheet.md](student-cheatsheet.md)
+- **Syllabus Links:** SWEBOK (`https://www.computer.org/education/bodies-of-knowledge/software-engineering`), DevOps Roadmap (`https://roadmap.sh/devops`), Git Docs (`https://git-scm.com/docs`).
+> **Presenter Notes (3:12–3:15):** Thank students & faculty! Remember to run `brew services stop jenkins-lts` after packing up.

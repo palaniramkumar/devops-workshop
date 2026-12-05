@@ -38,7 +38,36 @@ jobs:
             --cov-report=html:htmlcov \
             --cov-fail-under=80
 
-      - name: 6. Upload JUnit Test Report & HTML Coverage
+      - name: 6. Publish JUnit Test Summary to GitHub Actions UI
+        if: always()
+        run: |
+          python - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          junit_path = Path("reports/junit.xml")
+          summary_env = os.environ.get("GITHUB_STEP_SUMMARY")
+          if junit_path.exists() and summary_env:
+              root = ET.parse(junit_path).getroot()
+              suite = root.find("testsuite") or root
+              tests = int(suite.attrib.get("tests", 0))
+              failures = int(suite.attrib.get("failures", 0))
+              errors = int(suite.attrib.get("errors", 0))
+              skipped = int(suite.attrib.get("skipped", 0))
+              passed = tests - failures - errors - skipped
+              time_s = suite.attrib.get("time", "0")
+              icon = "✅" if (failures + errors) == 0 else "❌"
+              Path(summary_env).write_text(
+                  f"## {icon} JUnit Test Summary (`reports/junit.xml`)\n\n"
+                  f"| Total | Passed | Failed | Errors | Skipped | Duration |\n"
+                  f"| :---: | :---: | :---: | :---: | :---: | :---: |\n"
+                  f"| {tests} | {passed} | {failures} | {errors} | {skipped} | {time_s}s |\n",
+                  encoding="utf-8",
+              )
+          PY
+
+      - name: 7. Upload JUnit Test Report & HTML Coverage
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -48,13 +77,13 @@ jobs:
             reports/coverage.xml
             htmlcov/
 
-      - name: 7. Continuous Delivery - Package App Artifact (main branch only)
+      - name: 8. Continuous Delivery - Package App Artifact (main branch only)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         run: |
           mkdir -p dist
           python -m zipfile -c dist/toss-the-coin-release.zip coin_toss/ README.md
 
-      - name: 8. Upload Release Package
+      - name: 9. Upload Release Package
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         uses: actions/upload-artifact@v4
         with:
