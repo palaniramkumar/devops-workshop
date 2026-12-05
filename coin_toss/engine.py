@@ -51,9 +51,7 @@ class GameStats:
             self.current_streak = 0
 
     def win_rate(self) -> float:
-        """Return win percentage (0.0 to 100.0), returning 0.0 if no predictions made."""
-        if self.predictions == 0:
-            return 0.0
+        """Return win percentage (0.0 to 100.0) - BUG: missing zero guard!"""
         return round((self.wins / self.predictions) * 100, 2)
 
     def to_dict(self) -> dict:
