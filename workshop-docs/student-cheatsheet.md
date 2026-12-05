@@ -6,7 +6,7 @@ Keep this handy during the workshop, your overnight team lab, and for exam revis
 
 ## 1. Git & GitHub Workflow (Never Push Straight to `main`!)
 ```bash
-git clone <repo-url>                  # Copy repo to your laptop
+git clone https://github.com/palaniramkumar/devops-workshop.git  # Copy repo to your laptop
 git checkout -b team-a/my-feature     # Create a safe feature branch
 git status                            # See modified files
 git add coin_toss/challenges/ tests/  # Stage your changes

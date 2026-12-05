@@ -31,7 +31,7 @@ jenkins-lts --httpPort=8080
 5. Create your workshop job:
    - Click **New Item** → Name: `toss-the-coin` → Type: **Pipeline** → **OK**.
    - Under **Pipeline → Definition**, select **Pipeline script from SCM** → **Git**.
-   - Set **Repository URL** to your GitHub URL (or local path `file:///Users/ramkumar/Documents/workshop` for an offline demo!) and Branch `*/main`.
+   - Set **Repository URL** to `https://github.com/palaniramkumar/devops-workshop.git` (or local path `file:///Users/ramkumar/Documents/workshop` for an offline demo!) and Branch `*/main`.
    - Set **Script Path** to `Jenkinsfile` → **Save**.
 6. Click **Build Now** once before class so Build `#1` exists and the **Test Result Trend** chart populates!
 

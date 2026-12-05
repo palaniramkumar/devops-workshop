@@ -9,8 +9,8 @@
 
 ### Option A: Local Setup (Recommended if you have Python 3 + Git)
 ```bash
-git clone <YOUR_INSTRUCTOR_REPO_URL>
-cd workshop
+git clone https://github.com/palaniramkumar/devops-workshop.git
+cd devops-workshop
 python3 -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
